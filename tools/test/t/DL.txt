@@ -1,0 +1,26 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 5
+wait 60
+cmd backrooms dinner
+wait 120
+click door_hotel
+wait 80
+shot dla
+torch 1
+wait 20
+shot dlb
+look 90 0
+wait 5
+shot dlc
+wait 380
+track host
+lookat host
+wait 5
+shot dld
+wait 60
+lookat host
+wait 5
+shot dle
+track 0
+quit

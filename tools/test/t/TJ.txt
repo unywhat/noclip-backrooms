@@ -1,0 +1,4 @@
+wait 330
+shot tj3
+wait 900
+quit

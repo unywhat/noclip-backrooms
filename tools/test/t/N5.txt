@@ -1,0 +1,35 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 5
+wait 270
+torch 0
+track host
+calm host 14
+wait 150
+lookat host
+wait 20
+lookat host
+wait 25
+shot n5a
+sneak 1
+wait 40
+shot n5b
+sneak 0
+wait 60
+clear
+calm host 10
+wait 110
+lookat host
+wait 60
+shot n5c
+wait 130
+shot n5d
+lookat host
+wait 5
+sneak 1
+wait 60
+sneak 0
+wait 20
+st end
+track 0
+quit

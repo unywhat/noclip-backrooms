@@ -1,0 +1,6 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="none"
+[[mods]]
+modId="nchelper"
+version="1"

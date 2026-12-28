@@ -1,0 +1,45 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 1
+wait 270
+cmd backrooms number
+cmd setblock ~1 ~1 ~ noclip:payphone
+wait 10
+keep 1
+click payphone
+wait 20
+shot ec0
+keep 0
+click payphone
+wait 5
+dial ok
+wait 220
+fin 1
+shot ec1
+wait 300
+fin 2
+lookat listener
+shot ec2
+wait 300
+fin 3
+look 90 0
+wait 2
+shot ec3w
+look 180 0
+wait 2
+shot ec3n
+look -90 0
+wait 2
+shot ec3e
+look 0 0
+wait 2
+shot ec3
+wait 240
+fin 4
+shot ec4
+wait 90
+shot ec5
+wait 50
+st end
+shot ec6
+quit

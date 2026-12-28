@@ -1,0 +1,28 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 5
+wait 270
+cmd backrooms dinner
+wait 100
+fin a
+shot ed1
+wait 100
+hud 0
+wait 5
+shot ed2
+hud 1
+wait 180
+look -90 10
+click jug
+wait 40
+shot ed3
+fin b
+wait 260
+shot ed4
+click note
+wait 90
+fin c
+shot ed5
+wait 40
+st end
+quit

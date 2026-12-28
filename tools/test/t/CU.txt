@@ -1,0 +1,33 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 4
+wait 240
+cmd backrooms number
+cmd setblock ~1 ~1 ~ noclip:payphone
+wait 5
+click payphone
+wait 5
+dial ok
+wait 600
+fin a
+move 9 0
+wait 6
+fin cut
+mobs
+wait 60
+mobs
+wait 120
+st end
+clear
+cmd backrooms dinner
+wait 120
+fin b
+click door_hotel
+wait 60
+fin c
+wait 520
+track host
+wait 40
+track 0
+fin d
+quit

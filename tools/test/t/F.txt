@@ -1,0 +1,19 @@
+wait 40
+pages
+cmd backrooms level run
+wait 90
+tpx 460
+wait 40
+auto 1
+till 496
+auto 0
+look -90 5
+wait 6
+hit
+red door
+rclick
+wait 60
+st end
+wait 20
+shot end
+quit

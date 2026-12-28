@@ -1,0 +1,35 @@
+wait 60
+cmd backrooms quiet true
+cmd backrooms level 25
+wait 200
+click arcade
+wait 5
+click arcade
+exit 3 6
+wait 60
+click arcade_on
+wait 5
+shot b3g
+give noclip:quarter 2
+click arcade_on
+wait 20
+shot b3h
+wait 160
+wst arcade
+shot b3i
+cmd backrooms level 22
+wait 150
+exit 0 0
+wait 120
+wst hole22
+cmd backrooms level 19
+wait 170
+shot b3k
+exit 0 0
+wait 120
+wst hole19
+cmd backrooms level 21
+wait 170
+exit 10 0
+wait 40
+quit

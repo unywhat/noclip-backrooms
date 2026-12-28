@@ -1,0 +1,45 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 25
+wait 170
+shot 25a
+look 130 -8
+wait 3
+shot 25b
+fps 25
+exit 2 6
+wait 70
+shot 25c
+mark 8 36 -20
+wait 90
+shot 25d
+fps 25mark
+cmd backrooms level 33
+wait 170
+shot 33a
+look 130 -8
+wait 3
+shot 33b
+fps 33
+exit -6 -4
+wait 70
+shot 33c
+mark 6 34 -20
+wait 90
+shot 33d
+fps 33mark
+cmd backrooms level 188
+wait 170
+shot 188a
+look 130 -8
+wait 3
+shot 188b
+fps 188
+exit -5 28 -10
+wait 70
+shot 188c
+mark 8 34 -25
+wait 90
+shot 188d
+fps 188mark
+quit

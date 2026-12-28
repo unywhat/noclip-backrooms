@@ -1,0 +1,14 @@
+wait 40
+cmd backrooms quiet true
+hud 0
+cmd backrooms level 3
+wait 170
+goto exit_sign
+wait 40
+shot sign3
+cmd backrooms level 1
+wait 170
+goto exit_sign
+wait 40
+shot sign1
+quit

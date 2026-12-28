@@ -1,0 +1,5 @@
+# run.sh <name>: plays t/<name>.txt in its own hidden copy of the game
+T=~/.cache/noclip-test; N=$1; cd $T; G=$T/run/$N; rm -rf $G; mkdir -p $G; cp -r base/g/game $G/; ln -s $T/base/g/libraries $G/libraries; [ -n "$VANILLA" ] && rm -f $G/game/mods/*.jar; cp ~/Projects/backrooms/build/libs/*.jar nchelper.jar $G/game/mods/
+printf 'renderDistance:8\nsimulationDistance:8\nmaxFps:%s\nenableVsync:false\npauseOnLostFocus:false\nonboardAccessibility:false\ntutorialStep:none\nguiScale:2\nnarrator:0\nskipMultiplayerWarning:true\nsoundCategory_master:0.3\n' ${FPS:-40} > $G/game/options.txt
+LD_LIBRARY_PATH=$T/hl/pk/usr/lib env -u WAYLAND_DISPLAY -u DISPLAY -u HYPRLAND_INSTANCE_SIGNATURE WLR_BACKENDS=headless WLR_RENDERER=gles2 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 WLR_LIBINPUT_NO_DEVICES=1 ALSOFT_DRIVERS=null SCRIPT=$T/t/$N.txt timeout ${LIMIT:-100} nice -n 5 $T/hl/pk/usr/bin/cage -- env -u LD_LIBRARY_PATH python3 -I ~/cosmonautics-backup/test-harness-2/launch2.py $G > $G/out.log 2>&1
+echo "== $N exit $?"; grep -E 'HELPER|noclip.*ERROR|ERROR.*noclip|Caused by' $G/out.log | grep -vE 'flite|yggdrasil|authlib' | sed -E 's/.*HELPER/H/' | cut -c1-260 | tail -${TAIL:-60}

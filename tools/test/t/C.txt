@@ -1,0 +1,51 @@
+wait 40
+cmd backrooms level run
+wait 60
+tpx 300
+wait 20
+cmd kill @s
+wait 20
+respawn
+wait 40
+red start
+auto 2
+wait 75
+red 1
+shot c1
+wait 75
+red 2
+shot c2
+wait 75
+red 3
+shot c3
+wait 75
+red 4
+shot c4
+wait 75
+red 5
+shot c5
+wait 75
+red 6
+shot c6
+wait 75
+red 7
+shot c7
+wait 75
+red 8
+shot c8
+wait 75
+red 9
+shot c9
+wait 75
+red 10
+shot c10
+wait 75
+red 11
+shot c11
+wait 75
+red 12
+shot c12
+wait 75
+red 13
+shot c13
+quit

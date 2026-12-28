@@ -1,0 +1,23 @@
+wait 40
+lan 25599
+players 2
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 5
+cmd execute as Friend run backrooms level 5
+wait 60
+cmd tp Friend @s
+wait 20
+cmd backrooms dinner
+wait 420
+st2 table
+shot th1
+click jug
+wait 230
+click note
+wait 100
+st2 one-paid
+cmd execute as Friend run backrooms home
+wait 30
+fin z
+quit

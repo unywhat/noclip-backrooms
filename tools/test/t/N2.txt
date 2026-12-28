@@ -1,0 +1,40 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 2
+wait 270
+torch 1
+track snare
+clear
+cmd backrooms summon snare
+wait 50
+face snare 9
+wait 12
+shot n2a
+wait 24
+shot n2b
+wait 12
+shot n2c
+wait 40
+shot n2d
+wait 60
+clear
+cmd backrooms summon snare
+wait 50
+face snare 9
+wait 12
+shot n2xa
+wait 24
+shot n2xb
+wait 12
+shot n2xc
+wait 40
+shot n2xd
+wait 60
+clear
+cmd backrooms summon snare
+wait 50
+face snare 9
+wait 50
+punch snare
+wait 10
+quit

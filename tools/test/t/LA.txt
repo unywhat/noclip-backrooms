@@ -1,0 +1,61 @@
+wait 20
+lan 25999
+cmd backrooms quiet true
+players 2
+cmd tp Friend Tester
+wait 20
+cmd execute as @a run backrooms level 4
+wait 200
+cmd tp Friend Tester
+cmd item replace entity Friend hotbar.6 with noclip:medkit 2
+wait 20
+hurt2
+wait 10
+st2 down
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+helpf
+wait 4
+wait 10
+st2 helped
+wait 80
+hurt2
+wait 100
+st2 self
+quit

@@ -1,0 +1,3 @@
+https://fastly.mirror.pkgbuild.com/extra/os/x86_64/libliftoff-0.5.0-1-x86_64.pkg.tar.zst
+https://fastly.mirror.pkgbuild.com/extra/os/x86_64/wlroots0.20-0.20.3-2-x86_64.pkg.tar.zst
+https://fastly.mirror.pkgbuild.com/extra/os/x86_64/cage-0.3.1-1-x86_64.pkg.tar.zst

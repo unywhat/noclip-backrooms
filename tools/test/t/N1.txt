@@ -1,0 +1,23 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 1
+wait 270
+cmd backrooms summon plaster
+wait 60
+torch 1
+face plaster 2.4
+wait 3
+face plaster 1.7
+track plaster
+wait 14
+shot n1a
+wait 14
+shot n1b
+wait 14
+shot n1c
+punch plaster
+punch plaster
+punch plaster
+wait 4
+shot n1d
+quit

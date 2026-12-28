@@ -1,0 +1,10 @@
+wait 60
+cmd backrooms level 5
+wait 150
+cmd backrooms level 1
+wait 150
+cmd backrooms number
+give noclip:battery 3
+wait 20
+st old
+quit

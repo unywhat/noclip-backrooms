@@ -1,0 +1,24 @@
+wait 20
+lan 25998
+players 2
+cmd backrooms level run
+wait 10
+cmd tp Friend Tester
+wait 20
+auto 2
+wait 80
+red m1
+wait 80
+red m2
+st2 m2
+wait 80
+red m3
+st2 m3
+cmd tp Friend Tester
+wait 80
+red m4
+st2 m4
+wait 60
+red m5
+st2 m5
+quit

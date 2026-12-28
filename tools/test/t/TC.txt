@@ -1,0 +1,25 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 11
+wait 200
+cmd item replace entity @s hotbar.5 with noclip:canned_food 4
+sel 5
+wait 10
+look 0 -10
+key r
+wait 10
+stick can10
+wait 25
+stick can35
+cmd item replace entity @s hotbar.4 with noclip:glowstick 16
+sel 4
+wait 10
+look 90 -10
+rclick
+wait 40
+stick gs
+shot far
+hurt
+wait 5
+st solo_nokit
+quit

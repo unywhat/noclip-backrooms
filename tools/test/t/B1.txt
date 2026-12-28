@@ -1,0 +1,35 @@
+wait 60
+cmd backrooms quiet true
+cmd backrooms level 14
+wait 200
+give minecraft:diamond 7
+cmd backrooms number
+wst start
+cmd backrooms ending roots
+wait 130
+shot b1a
+wst warned
+wait 1230
+wst before
+wait 85
+wst gone
+wait 60
+shot b1b
+wst after
+cmd backrooms level 188
+wait 200
+exit 0 28
+wait 5
+exit -6 22
+wait 100
+wst circle
+shot b1c
+look 200 -20
+wait 170
+shot b1d
+wait 110
+shot b1e
+wait 130
+shot b1f
+wst window
+quit

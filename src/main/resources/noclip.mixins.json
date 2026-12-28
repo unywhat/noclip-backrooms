@@ -1,0 +1,1 @@
+{"required": true, "package": "dev.noclip.mixin", "compatibilityLevel": "JAVA_21", "client": ["ChannelMixin", "ClientLevelMixin", "LiquidMixin", "SodiumFluidMixin", "JadeMixin"], "injectors": {"defaultRequire": 1}}

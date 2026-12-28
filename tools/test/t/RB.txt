@@ -1,0 +1,42 @@
+wait 100
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+respawn
+wait 40
+quit

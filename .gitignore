@@ -1,0 +1,14 @@
+.gradle/
+build/
+run/
+old/
+out/
+__pycache__/
+*.class
+# 1.1 GB of downloaded originals: tools/get-sources.sh fetches them from the "sources" release
+assets-src/
+tools/test/display-packages/*.zst
+.claude/settings.local.json
+.idea/
+.vscode/
+*.iml

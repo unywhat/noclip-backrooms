@@ -1,0 +1,13 @@
+wait 60
+sides level_5 level_11
+cmd backrooms quiet true
+cmd backrooms level 33
+wait 300
+fps 33early
+wait 300
+fps 33late
+look 90 0
+wait 60
+fps 33other
+wait 60
+quit

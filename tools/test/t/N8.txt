@@ -1,0 +1,38 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 8
+wait 270
+torch 1
+track borer
+cmd backrooms summon borer
+wait 118
+shot n8a
+wait 12
+shot n8b
+wait 20
+move 4 0
+wait 8
+lookat borer
+wait 5
+shot n8c
+wait 30
+track 0
+clear
+cmd backrooms level 9
+wait 270
+cmd backrooms summon watch
+wait 5
+face watch 7
+track watch
+wait 30
+lookat watch
+wait 3
+shot n9a
+wait 50
+shot n9b
+wait 40
+shot n9c
+wait 60
+mobs
+track 0
+quit

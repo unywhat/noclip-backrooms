@@ -1,0 +1,15 @@
+wait 60
+cmd backrooms level 13
+wait 270
+natural 12
+cmd backrooms level 19
+wait 270
+natural 12
+cmd backrooms level 21
+wait 270
+natural 12
+cmd backrooms level 22
+wait 270
+natural 12
+wait 5
+quit

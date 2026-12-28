@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"equipment","pattern":["GIB"],"key":{"G":{"item":"minecraft:glass_pane"},"I":{"item":"minecraft:iron_ingot"},"B":{"item":"noclip:battery"}},"result":{"id":"noclip:flashlight","count":1}}

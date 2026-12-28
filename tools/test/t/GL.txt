@@ -1,0 +1,7 @@
+wait 40
+cmd backrooms level 0
+wait 120
+shot x
+say ok
+st alive
+quit

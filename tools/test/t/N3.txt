@@ -1,0 +1,24 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 3
+wait 270
+torch 1 1200
+track moth
+cmd backrooms summon moth
+cmd backrooms summon moth
+wait 260
+lookat moth
+wait 2
+shot n3a
+wait 20
+lookat moth
+wait 2
+shot n3b
+wait 200
+shot n3c
+cmd setblock ~2 ~ ~ noclip:glowstick
+wait 80
+lookat moth
+wait 2
+shot n3d
+quit

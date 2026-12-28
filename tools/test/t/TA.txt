@@ -1,0 +1,32 @@
+wait 60
+lan 25599
+players 2
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 188
+cmd execute as Friend run backrooms level 188
+wait 90
+exit -6 22
+wait 10
+cmd tp Friend @s
+wait 200
+st2 both-on-wood
+wait 260
+st2 after
+cmd backrooms level 25
+wait 100
+cmd tp Friend @s
+wait 20
+exit 3 3
+wait 20
+cmd tp Friend @s
+give noclip:quarter 1
+wait 20
+click arcade_on
+wait 130
+st2 arcade
+cmd execute as Friend run backrooms level fun
+wait 100
+st2 split
+fin z
+quit

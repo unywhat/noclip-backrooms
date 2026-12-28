@@ -1,0 +1,834 @@
+[
+{
+"id": "wallpaper",
+"avg": [
+0.563,
+0.4069,
+0.0716
+],
+"rough": 0.634,
+"tile": 2,
+"skirt": "e6dcae",
+"nrm": 0.8,
+"sound": "wood"
+},
+{
+"id": "wallpaper_stained",
+"avg": [
+0.3495,
+0.2335,
+0.0368
+],
+"rough": 0.491,
+"tile": 2,
+"skirt": "c9bd8c",
+"nrm": 1.0,
+"sound": "wood"
+},
+{
+"id": "carpet",
+"avg": [
+0.3271,
+0.2468,
+0.0955
+],
+"rough": 0.648,
+"tile": 1.5,
+"nrm": 1.7,
+"wet": 0.35,
+"sound": "wool"
+},
+{
+"id": "ceiling",
+"avg": [
+0.7199,
+0.6689,
+0.4713
+],
+"rough": 0.692,
+"tile": 3,
+"nrm": 1,
+"sound": "wood"
+},
+{
+"id": "ceiling_white",
+"avg": [
+0.6167,
+0.6167,
+0.6167
+],
+"rough": 0.692,
+"tile": 3,
+"nrm": 1,
+"sound": "wood"
+},
+{
+"id": "lamp",
+"avg": [
+0.474,
+0.4268,
+0.3015
+],
+"rough": 0.35,
+"tile": 1,
+"nrm": 0.5,
+"light": [
+1.0,
+0.87,
+0.58,
+7.0
+],
+"sound": "glass"
+},
+{
+"id": "lamp_cool",
+"avg": [
+0.4151,
+0.4379,
+0.4693
+],
+"rough": 0.35,
+"tile": 1,
+"nrm": 0.5,
+"light": [
+0.8,
+0.93,
+1.0,
+7.5
+],
+"sound": "glass"
+},
+{
+"id": "lamp_red",
+"avg": [
+0.4742,
+0.0527,
+0.0343
+],
+"rough": 0.35,
+"tile": 1,
+"nrm": 0.5,
+"light": [
+1.0,
+0.07,
+0.04,
+6.5
+],
+"sound": "glass"
+},
+{
+"id": "lamp_dim",
+"avg": [
+0.4795,
+0.3618,
+0.1946
+],
+"rough": 0.35,
+"tile": 1,
+"nrm": 0.5,
+"light": [
+1.0,
+0.66,
+0.32,
+3.0
+],
+"sound": "glass"
+},
+{
+"id": "concrete_wall",
+"avg": [
+0.1572,
+0.1474,
+0.1234
+],
+"rough": 0.529,
+"tile": 4,
+"nrm": 1.2,
+"skirt": "",
+"sound": "stone"
+},
+{
+"id": "concrete_floor",
+"avg": [
+0.0365,
+0.0332,
+0.0303
+],
+"rough": 0.699,
+"tile": 4,
+"nrm": 1.0,
+"wet": 1.0,
+"sound": "stone"
+},
+{
+"id": "concrete_ceiling",
+"avg": [
+0.037,
+0.0346,
+0.031
+],
+"rough": 0.692,
+"tile": 3,
+"nrm": 1.0,
+"sound": "stone"
+},
+{
+"id": "concrete_dark",
+"avg": [
+0.0092,
+0.0083,
+0.0062
+],
+"rough": 0.693,
+"tile": 3,
+"nrm": 1.2,
+"wet": 0.5,
+"sound": "stone"
+},
+{
+"id": "concrete_paint",
+"avg": [
+0.3279,
+0.3316,
+0.2632
+],
+"rough": 0.495,
+"tile": 4,
+"nrm": 1,
+"sound": "stone"
+},
+{
+"id": "concrete_smooth",
+"avg": [
+0.238,
+0.238,
+0.238
+],
+"rough": 0.516,
+"tile": 4,
+"nrm": 1,
+"sound": "stone"
+},
+{
+"id": "parking_line",
+"avg": [
+0.086,
+0.0667,
+0.0297
+],
+"rough": 0.688,
+"tile": 1,
+"nrm": 1,
+"wet": 0.7,
+"sound": "stone"
+},
+{
+"id": "hazard",
+"avg": [
+0.165,
+0.1008,
+0.0128
+],
+"rough": 0.315,
+"tile": 1,
+"nrm": 1,
+"sound": "metal"
+},
+{
+"id": "rust",
+"avg": [
+0.0381,
+0.0077,
+0.0014
+],
+"rough": 0.903,
+"tile": 2,
+"nrm": 1.3,
+"sound": "metal"
+},
+{
+"id": "diamond_plate",
+"avg": [
+0.0747,
+0.0771,
+0.085
+],
+"rough": 0.468,
+"tile": 1,
+"nrm": 1.2,
+"sound": "metal"
+},
+{
+"id": "metal_plates",
+"avg": [
+0.0358,
+0.0398,
+0.0412
+],
+"rough": 0.296,
+"tile": 2,
+"nrm": 1,
+"sound": "metal"
+},
+{
+"id": "bricks",
+"avg": [
+0.1178,
+0.0759,
+0.0466
+],
+"rough": 0.599,
+"tile": 2,
+"nrm": 1.2,
+"sound": "stone"
+},
+{
+"id": "office_wall",
+"avg": [
+0.4935,
+0.4669,
+0.3871
+],
+"rough": 0.79,
+"tile": 2,
+"nrm": 0.8,
+"skirt": "3a3a3c",
+"sound": "wood"
+},
+{
+"id": "office_carpet",
+"avg": [
+0.0481,
+0.0653,
+0.0946
+],
+"rough": 0.879,
+"tile": 1.5,
+"nrm": 1.4,
+"sound": "wool"
+},
+{
+"id": "hotel_wall",
+"avg": [
+0.1805,
+0.041,
+0.0128
+],
+"rough": 0.692,
+"tile": 2,
+"nrm": 0.9,
+"skirt": "4a2412",
+"sound": "wood"
+},
+{
+"id": "hotel_carpet",
+"avg": [
+0.0286,
+0.0407,
+0.0278
+],
+"rough": 0.95,
+"tile": 2,
+"nrm": 1.4,
+"sound": "wool"
+},
+{
+"id": "hotel_wood",
+"avg": [
+0.0289,
+0.0089,
+0.0012
+],
+"rough": 0.329,
+"tile": 1.5,
+"nrm": 1,
+"sound": "wood"
+},
+{
+"id": "hotel_ceiling",
+"avg": [
+0.3058,
+0.2619,
+0.1843
+],
+"rough": 0.515,
+"tile": 2,
+"nrm": 1,
+"sound": "wood"
+},
+{
+"id": "pool_tile",
+"avg": [
+0.5358,
+0.6082,
+0.6244
+],
+"rough": 0.236,
+"tile": 1.5,
+"nrm": 0.7,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "pool_tile_blue",
+"avg": [
+0.089,
+0.3973,
+0.4918
+],
+"rough": 0.275,
+"tile": 1.5,
+"nrm": 0.7,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "white_tile",
+"avg": [
+0.6567,
+0.6563,
+0.6553
+],
+"rough": 0.054,
+"tile": 2,
+"nrm": 0.6,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "checker",
+"avg": [
+0.229,
+0.2232,
+0.2105
+],
+"rough": 0.106,
+"tile": 2,
+"nrm": 0.6,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "cave_wall",
+"avg": [
+0.0247,
+0.023,
+0.0191
+],
+"rough": 0.693,
+"tile": 4,
+"nrm": 1.6,
+"wet": 0.4,
+"sound": "stone"
+},
+{
+"id": "cave_floor",
+"avg": [
+0.0213,
+0.0208,
+0.0172
+],
+"rough": 0.515,
+"tile": 4,
+"nrm": 1.5,
+"wet": 0.8,
+"sound": "stone"
+},
+{
+"id": "cave_dark",
+"avg": [
+0.0026,
+0.0055,
+0.0068
+],
+"rough": 0.689,
+"tile": 4,
+"nrm": 1.6,
+"wet": 0.4,
+"sound": "stone"
+},
+{
+"id": "sand",
+"avg": [
+0.0984,
+0.0764,
+0.0456
+],
+"rough": 0.665,
+"tile": 3,
+"nrm": 1.3,
+"sound": "sand"
+},
+{
+"id": "asphalt",
+"avg": [
+0.0114,
+0.0112,
+0.0098
+],
+"rough": 0.439,
+"tile": 3,
+"nrm": 1.2,
+"wet": 1.0,
+"sound": "stone"
+},
+{
+"id": "asphalt_line",
+"avg": [
+0.0534,
+0.0522,
+0.0465
+],
+"rough": 0.426,
+"tile": 1,
+"nrm": 1.2,
+"wet": 0.6,
+"sound": "stone"
+},
+{
+"id": "grass",
+"avg": [
+0.0262,
+0.0335,
+0.0064
+],
+"rough": 0.263,
+"tile": 3,
+"nrm": 1.5,
+"sound": "grass"
+},
+{
+"id": "dirt",
+"avg": [
+0.0377,
+0.0194,
+0.0124
+],
+"rough": 0.669,
+"tile": 3,
+"nrm": 1.5,
+"sound": "gravel"
+},
+{
+"id": "siding",
+"avg": [
+0.0438,
+0.0272,
+0.0175
+],
+"rough": 0.644,
+"tile": 2,
+"nrm": 1.2,
+"sound": "wood"
+},
+{
+"id": "roof",
+"avg": [
+0.0069,
+0.0066,
+0.0081
+],
+"rough": 0.5,
+"tile": 3,
+"nrm": 1.3,
+"sound": "stone"
+},
+{
+"id": "facade_a",
+"avg": [
+0.1043,
+0.0852,
+0.0792
+],
+"rough": 0.367,
+"tile": 12,
+"nrm": 1,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "facade_b",
+"avg": [
+0.0738,
+0.068,
+0.068
+],
+"rough": 0.395,
+"tile": 12,
+"nrm": 1,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "facade_c",
+"avg": [
+0.175,
+0.1911,
+0.1913
+],
+"rough": 0.1,
+"tile": 12,
+"nrm": 1,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "planks",
+"avg": [
+0.0349,
+0.0197,
+0.0104
+],
+"rough": 0.445,
+"tile": 2,
+"nrm": 1.3,
+"sound": "wood"
+},
+{
+"id": "corrugated",
+"avg": [
+0.1264,
+0.1492,
+0.1602
+],
+"rough": 0.398,
+"tile": 2,
+"nrm": 1.4,
+"sound": "metal"
+},
+{
+"id": "wood_floor",
+"avg": [
+0.0443,
+0.0196,
+0.0049
+],
+"rough": 0.284,
+"tile": 2,
+"nrm": 1,
+"sound": "wood"
+},
+{
+"id": "dark_metal",
+"avg": [
+0.0372,
+0.0372,
+0.0376
+],
+"rough": 0.354,
+"tile": 2,
+"nrm": 1,
+"sound": "metal"
+},
+{
+"id": "slab_tile",
+"avg": [
+0.02,
+0.0201,
+0.0203
+],
+"rough": 0.387,
+"tile": 2,
+"nrm": 1,
+"gloss": 1,
+"sound": "stone"
+},
+{
+"id": "party_wall",
+"avg": [
+0.7211,
+0.5161,
+0.094
+],
+"rough": 0.656,
+"tile": 2,
+"nrm": 0.7,
+"skirt": "f2efe6",
+"sound": "wood"
+},
+{
+"id": "hospital_wall",
+"avg": [
+0.3049,
+0.3356,
+0.2827
+],
+"rough": 0.361,
+"tile": 3,
+"nrm": 0.9,
+"skirt": "5b6a66",
+"sound": "wood"
+},
+{
+"id": "void",
+"avg": [
+0.0001,
+0.0001,
+0.0001
+],
+"rough": 1.0,
+"tile": 2,
+"nrm": 0,
+"sound": "stone"
+},
+{
+"id": "lamp_warm",
+"avg": [
+0.4795,
+0.3618,
+0.1946
+],
+"rough": 0.35,
+"tile": 1,
+"nrm": 0.5,
+"light": [
+1.0,
+0.76,
+0.45,
+5.5
+],
+"sound": "glass"
+},
+{
+"id": "white_void",
+"avg": [
+0.9076,
+0.9076,
+0.8917
+],
+"rough": 0.79,
+"tile": 4,
+"nrm": 0.15,
+"sound": "stone"
+},
+{
+"id": "grass_red",
+"avg": [
+0.0941,
+0.0049,
+0.0023
+],
+"rough": 0.263,
+"tile": 3,
+"nrm": 1.5,
+"sound": "grass"
+},
+{
+"id": "bark",
+"avg": [
+0.0324,
+0.0141,
+0.0059
+],
+"rough": 0.329,
+"tile": 1.5,
+"nrm": 1.6,
+"sound": "wood"
+},
+{
+"id": "moon",
+"avg": [
+0.1328,
+0.137,
+0.1477
+],
+"rough": 0.665,
+"tile": 5,
+"nrm": 1.5,
+"sound": "sand"
+},
+{
+"id": "insulation",
+"avg": [
+0.5368,
+0.2066,
+0.2339
+],
+"rough": 0.648,
+"tile": 2,
+"nrm": 2.2,
+"sound": "wool"
+},
+{
+"id": "glow_board",
+"avg": [
+0.8138,
+0.29,
+0.0365
+],
+"rough": 0.5,
+"tile": 2,
+"nrm": 1,
+"light": [
+1.0,
+0.42,
+0.1,
+2.4
+],
+"sound": "wood"
+},
+{
+"id": "arcade_carpet",
+"avg": [
+0.0181,
+0.0132,
+0.0235
+],
+"rough": 0.95,
+"tile": 3,
+"nrm": 1.4,
+"sound": "wool"
+},
+{
+"id": "arcade_wall",
+"avg": [
+0.0892,
+0.0136,
+0.0188
+],
+"rough": 0.515,
+"tile": 3,
+"nrm": 1,
+"skirt": "1a1416",
+"sound": "wood"
+},
+{
+"id": "beige_wall",
+"avg": [
+0.3923,
+0.3019,
+0.1756
+],
+"rough": 0.79,
+"tile": 2,
+"nrm": 0.9,
+"skirt": "6b5338",
+"sound": "wood"
+},
+{
+"id": "lino",
+"avg": [
+0.1549,
+0.1334,
+0.0941
+],
+"rough": 0.387,
+"tile": 2,
+"nrm": 0.4,
+"gloss": 1,
+"wet": 0.3,
+"sound": "stone"
+},
+{
+"id": "courtyard",
+"avg": [
+0.6272,
+0.6286,
+0.583
+],
+"rough": 0.495,
+"tile": 4,
+"nrm": 0.8,
+"sound": "stone"
+}
+]

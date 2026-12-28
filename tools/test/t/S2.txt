@@ -1,0 +1,62 @@
+wait 40
+cmd backrooms quiet true
+hud 0
+cmd backrooms level 10
+wait 150
+sel 0
+view 0
+wait 45
+shot 10_0
+view 1
+wait 45
+shot 10_1
+view 2
+wait 45
+shot 10_2
+view 3
+wait 45
+shot 10_3
+cmd backrooms level 9
+wait 150
+view 0
+wait 45
+shot 9_0
+view 1
+wait 45
+shot 9_1
+view 2
+wait 45
+shot 9_2
+view 3
+wait 45
+shot 9_3
+cmd backrooms level 1
+wait 150
+key g
+view 0
+wait 45
+shot 1_0
+view 1
+wait 45
+shot 1_1
+view 2
+wait 45
+shot 1_2
+view 3
+wait 45
+shot 1_3
+cmd backrooms level 3
+wait 150
+view 0
+wait 45
+shot 3_0
+view 1
+wait 45
+shot 3_1
+view 2
+wait 45
+shot 3_2
+view 3
+wait 45
+shot 3_3
+quit

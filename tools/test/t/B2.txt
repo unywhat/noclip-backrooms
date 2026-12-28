@@ -1,0 +1,50 @@
+wait 60
+cmd backrooms quiet true
+cmd backrooms level fun
+wait 220
+give minecraft:diamond 7
+goto cake
+wait 40
+click cake
+wait 30
+shot b2a
+wst asked
+click cake
+wait 40
+shot b2b
+wait 110
+shot b2c
+wst party
+cmd backrooms level 25
+wait 200
+san 0
+wait 100
+wst z1
+wait 380
+shot b2d
+wait 420
+shot b2e
+wait 380
+wst z2
+wait 100
+wait 100
+shot b2f
+wst face
+cmd backrooms level 25
+wait 200
+click arcade
+wait 5
+click arcade
+exit 3 6
+wait 60
+click arcade_on
+wait 5
+shot b2g
+give noclip:quarter 2
+click arcade_on
+wait 20
+shot b2h
+wait 160
+wst arcade
+shot b2i
+quit

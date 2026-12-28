@@ -1,0 +1,9 @@
+wait 40
+cmd backrooms level run
+wait 100
+mobs t5
+wait 60
+mobs t8
+wait 100
+mobs t13
+quit

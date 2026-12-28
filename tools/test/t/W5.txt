@@ -1,0 +1,16 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 12
+wait 170
+look 0 60
+wait 5
+shot f1
+cmd tp @s ~ ~ ~ 
+cmd setblock ~2 31 ~2 noclip:courtyard
+cmd setblock ~3 31 ~2 noclip:ceiling_white
+cmd setblock ~4 31 ~2 noclip:insulation
+cmd setblock ~2 32 ~5 noclip:white_void
+look -45 40
+wait 20
+shot f2
+quit

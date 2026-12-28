@@ -1,0 +1,7 @@
+wait 40
+cmd backrooms quiet true
+reach level_12 level_13 level_14 level_19 level_21
+wait 300
+reach level_22 level_24 level_25 level_33 level_188
+wait 420
+quit

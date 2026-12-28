@@ -1,0 +1,23 @@
+wait 40
+cmd backrooms level run
+wait 60
+tpx 300
+wait 20
+cmd kill @s
+wait 20
+respawn
+wait 40
+auto 2
+till 490
+shot sign
+till 496
+auto 0
+look -90 5
+wait 6
+hit
+rclick
+wait 60
+st end
+wait 20
+shot end
+quit

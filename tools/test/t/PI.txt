@@ -1,0 +1,77 @@
+wait 40
+cmd backrooms quiet true
+hud 0
+cmd backrooms level 2
+wait 170
+sel 0
+key g
+bend pipe_mid_e
+wait 30
+shot 2_pipe_mid_e
+bend pipe_big_e
+wait 30
+shot 2_pipe_big_e
+bend pipe_bundle_e
+wait 30
+shot 2_pipe_bundle_e
+bend cables_e
+wait 30
+shot 2_cables_e
+bend pipe_up
+wait 30
+shot 2_pipe_up
+cmd backrooms level 3
+wait 170
+sel 0
+bend pipe_mid_e
+wait 30
+shot 3_pipe_mid_e
+bend pipe_big_e
+wait 30
+shot 3_pipe_big_e
+bend pipe_bundle_e
+wait 30
+shot 3_pipe_bundle_e
+bend cables_e
+wait 30
+shot 3_cables_e
+bend pipe_up
+wait 30
+shot 3_pipe_up
+cmd backrooms level 6
+wait 170
+sel 0
+bend pipe_mid_e
+wait 30
+shot 6_pipe_mid_e
+bend pipe_big_e
+wait 30
+shot 6_pipe_big_e
+bend pipe_bundle_e
+wait 30
+shot 6_pipe_bundle_e
+bend cables_e
+wait 30
+shot 6_cables_e
+bend pipe_up
+wait 30
+shot 6_pipe_up
+cmd backrooms level 1
+wait 170
+sel 0
+bend pipe_mid_e
+wait 30
+shot 1_pipe_mid_e
+bend pipe_big_e
+wait 30
+shot 1_pipe_big_e
+bend pipe_bundle_e
+wait 30
+shot 1_pipe_bundle_e
+bend cables_e
+wait 30
+shot 1_cables_e
+bend pipe_up
+wait 30
+shot 1_pipe_up
+quit

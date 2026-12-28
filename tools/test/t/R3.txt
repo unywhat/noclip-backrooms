@@ -1,0 +1,45 @@
+wait 40
+cmd backrooms quiet true
+hud 0
+cmd backrooms level 5
+wait 150
+sel 0
+view 0 32
+wait 35
+shot 5a_0
+view 1 32
+wait 35
+shot 5a_1
+view 2 32
+wait 35
+shot 5a_2
+view 3 32
+wait 35
+shot 5a_3
+view 4 32
+wait 35
+shot 5a_4
+view 5 32
+wait 35
+shot 5a_5
+cmd backrooms level 5
+wait 150
+view 0 32
+wait 35
+shot 5b_0
+view 1 32
+wait 35
+shot 5b_1
+view 2 32
+wait 35
+shot 5b_2
+view 3 32
+wait 35
+shot 5b_3
+view 4 32
+wait 35
+shot 5b_4
+view 5 32
+wait 35
+shot 5b_5
+quit

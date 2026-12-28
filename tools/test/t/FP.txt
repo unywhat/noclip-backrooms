@@ -1,0 +1,18 @@
+wait 40
+cmd backrooms quiet true
+cmd backrooms level 9
+wait 500
+fps base9a
+wait 60
+fps base9b
+cmd backrooms summon watch
+wait 5
+face watch 7
+wait 100
+fps watch
+wait 60
+fps watch2
+clear
+wait 60
+fps none
+quit

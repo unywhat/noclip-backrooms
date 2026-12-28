@@ -1,0 +1,11 @@
+wait 40
+cmd backrooms level 2
+wait 200
+fps a
+cmd backrooms summon listener
+wait 100
+fps b
+cmd backrooms level 0
+wait 200
+fps c
+quit

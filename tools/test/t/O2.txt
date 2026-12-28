@@ -1,0 +1,17 @@
+wait 60
+st loaded
+cmd backrooms landmark
+digits
+cmd backrooms level 25
+wait 150
+st new25
+cmd backrooms level 14
+wait 150
+st new14
+cmd backrooms landmark
+wait 10
+shot o2
+cmd backrooms level 1
+wait 100
+st back1
+quit
