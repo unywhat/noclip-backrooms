@@ -35,9 +35,12 @@ public final class Net {
     /** From the client: what somebody has dialled. */
     public record Number(String typed) implements CustomPacketPayload { public static final Type<Number> TYPE = new Type<>(Noclip.id("number")); static final StreamCodec<RegistryFriendlyByteBuf, Number> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(8), Number::typed, Number::new); @Override public Type<Number> type() { return TYPE; } }
 
+    /** An ending begins to play: its name, where its stage is, and how long it takes. The client answers with key 5 when it can see the stage, or 4 to skip it. */
+    public record Scene(String how, int x, int y, int z, int ticks) implements CustomPacketPayload { public static final Type<Scene> TYPE = new Type<>(Noclip.id("scene")); static final StreamCodec<RegistryFriendlyByteBuf, Scene> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(16), Scene::how, ByteBufCodecs.VAR_INT, Scene::x, ByteBufCodecs.VAR_INT, Scene::y, ByteBufCodecs.VAR_INT, Scene::z, ByteBufCodecs.VAR_INT, Scene::ticks, Scene::new); @Override public Type<Scene> type() { return TYPE; } }
+
     static void register(RegisterPayloadHandlersEvent e) {
-        var r = e.registrar("5"); r.playToClient(Dial.TYPE, Dial.CODEC, (p, c) -> client.accept(p)); r.playToServer(Number.TYPE, Number.CODEC, (p, c) -> { if (c.player() instanceof ServerPlayer s) Finale.dial(s, p.typed); }); r.playToClient(Fx.TYPE, Fx.CODEC, (p, c) -> client.accept(p)); r.playToClient(State.TYPE, State.CODEC, (p, c) -> client.accept(p)); r.playToClient(Title.TYPE, Title.CODEC, (p, c) -> client.accept(p)); r.playToClient(Note.TYPE, Note.CODEC, (p, c) -> client.accept(p));
-        r.playToClient(Down.TYPE, Down.CODEC, (p, c) -> client.accept(p)); r.playToClient(Out.TYPE, Out.CODEC, (p, c) -> client.accept(p));
+        var r = e.registrar("6"); r.playToClient(Dial.TYPE, Dial.CODEC, (p, c) -> client.accept(p)); r.playToServer(Number.TYPE, Number.CODEC, (p, c) -> { if (c.player() instanceof ServerPlayer s) Finale.dial(s, p.typed); }); r.playToClient(Fx.TYPE, Fx.CODEC, (p, c) -> client.accept(p)); r.playToClient(State.TYPE, State.CODEC, (p, c) -> client.accept(p)); r.playToClient(Title.TYPE, Title.CODEC, (p, c) -> client.accept(p)); r.playToClient(Note.TYPE, Note.CODEC, (p, c) -> client.accept(p));
+        r.playToClient(Down.TYPE, Down.CODEC, (p, c) -> client.accept(p)); r.playToClient(Out.TYPE, Out.CODEC, (p, c) -> client.accept(p)); r.playToClient(Scene.TYPE, Scene.CODEC, (p, c) -> client.accept(p));
         r.playToServer(Key.TYPE, Key.CODEC, (p, c) -> { if (c.player() instanceof ServerPlayer s) Actions.key(s, p.what); });
     }
     public static void send(ServerPlayer p, CustomPacketPayload m) { if (!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) PacketDistributor.sendToPlayer(p, m); }

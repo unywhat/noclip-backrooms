@@ -17,6 +17,7 @@ public final class Actions {
     static void say(ServerPlayer p, String key, Object... a) { p.displayClientMessage(Component.translatable("noclip." + key, a), true); }
     static void sound(ServerLevel l, BlockPos p, String s, float v, float pitch) { l.playSound(null, p, Noclip.SOUND.get(s).get(), SoundSource.BLOCKS, v, pitch); }
     static void key(ServerPlayer p, int what) {
+        if (what == 4 || what == 5) { Scenes.key(p, what == 4); return; } if (Scenes.in(p)) return;
         if (what == 0) { for (ItemStack s : new ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) if (s.getItem() instanceof LightItem) { LightItem.toggle(p, s); return; } for (int i = 0; i < p.getInventory().getContainerSize(); i++) { ItemStack s = p.getInventory().getItem(i); if (LightItem.flashlight(s) && p.getOffhandItem().isEmpty()) { p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, s.copy()); p.getInventory().setItem(i, ItemStack.EMPTY); if (!LightItem.on(p.getOffhandItem())) LightItem.toggle(p, p.getOffhandItem()); return; } } }
         else if (what == 1) unhide(p); else if (what == 2) Friends.alone(p); else if (what == 3) { if (!Decoys.toss(p, p.getMainHandItem())) Decoys.toss(p, p.getOffhandItem()); }
     }
