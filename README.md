@@ -6,7 +6,7 @@ There are no spoilers about the creatures here. Find out yourself.
 **Warning:** darkness, flickering light, loud sudden sounds and jumpscares. See "Settings" to turn these down.
 
 ## Install
-Put `noclip-backrooms-1.21.1-1.10.0.jar` into the `mods` folder. In multiplayer the server and every player need it.
+Put `noclip-backrooms-1.21.1-1.11.0.jar` into the `mods` folder. In multiplayer the server and every player need it.
 Nothing else is required. Simple Voice Chat is supported and optional. Sodium, Iris, JEI and Jade can stay installed.
 
 ## Play
