@@ -30,7 +30,7 @@ public class Creature extends PathfinderMob {
     }
     public enum Mood { CALM, ALERT, CHASE, SPECIAL, FLEE }
     private static final EntityDataAccessor<Integer> MOOD = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.INT); private static final EntityDataAccessor<Optional<UUID>> FACE = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.OPTIONAL_UUID); private static final EntityDataAccessor<Boolean> WATCHED = SynchedEntityData.defineId(Creature.class, EntityDataSerializers.BOOLEAN);
-    public final Kind kind; public int moodTicks, life = 20 * 150, attackAnim; public UUID prey; private int since, lost, cool, voice, lit, path, talk = 100, stuckFor; private Vec3 goal, last = Vec3.ZERO; public boolean runner; /** 1 stands and watches, 2 comes along behind */ public int witness; /** how close it comes while somebody is on the phone */ public float ring = 14; public float lane; private int sawAt; private Vec3 trail, head = Vec3.ZERO; private List<Vec3> spots; private Map<Vec3, BlockPos> boxes; private int searching, pause, onWay; private boolean knows; public Stalk.Act act = Stalk.Act.GLIMPSE; public Vec3 hide, show; public float bold; public int wait; private int seenFor; private boolean wasSeen, still;
+    public final Kind kind; public int moodTicks, life = 20 * 150, attackAnim; public UUID prey; private int since, lost, cool, voice, lit, path, talk = 100, stuckFor; private Vec3 goal, last = Vec3.ZERO; public boolean runner; /** 1 stands and watches, 2 comes along behind */ public int witness; /** 4: an actor. Where it looks */ public Vec3 gaze; /** how close it comes while somebody is on the phone */ public float ring = 14; public float lane; private int sawAt; private Vec3 trail, head = Vec3.ZERO; private List<Vec3> spots; private Map<Vec3, BlockPos> boxes; private int searching, pause, onWay; private boolean knows; public Stalk.Act act = Stalk.Act.GLIMPSE; public Vec3 hide, show; public float bold; public int wait; private int seenFor; private boolean wasSeen, still;
     // client only
     public float walkO, walk, moodBlend, moodBlendO, headYaw, headPitch; public final float[] mem = new float[16];
 
@@ -92,6 +92,7 @@ public class Creature extends PathfinderMob {
     }
     /** Means no harm any more. */
     private void witness() {
+        if (witness == 4) { halt(); life = 600; mood(Mood.CALM); if (gaze != null) face(gaze, 9); return; }
         ServerPlayer p = near(); if (p == null || getY() < 20) { discard(); return; } double d = distanceTo(p); life = 600; mood(Mood.CALM); if (witness == 3) { if (d > ring && !watching(.9)) go(p.position(), 1.3); else halt(); face(p.getEyePosition(), 7); return; } if (witness == 2 && !watched() && d > 6 + Math.abs(getId() % 5) && getX() < p.getX()) go(d > 12 ? RedHall.way(getX() + 8, getZ(), getId() % 5 - 2) : p.position(), d > 17 ? 7.5 : d > 11 ? 5.6 : 4.4); else halt(); face(p.getEyePosition(), 7);
     }
 

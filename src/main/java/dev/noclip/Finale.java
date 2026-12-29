@@ -15,10 +15,10 @@ import net.minecraft.world.phys.*;
 
 /** Two ways out that have nothing to do with the red hall: a phone call, and a dinner. */
 public final class Finale {
-    static void clear() { CALLS.clear(); DINNERS.clear(); }
+    static void clear() { CALLS.clear(); DINNERS.clear(); Scenes.clear(); }
     /** Nothing else happens to people who are busy with this. */
-    static boolean busy(ServerPlayer p) { return dining(p) || CALLS.stream().anyMatch(c -> c.level == p.level() && c.at.distToCenterSqr(p.position()) < 24 * 24); }
-    private static void end(ServerPlayer p, String how) { Wanderer w = Wanderer.of(p); w.seen = 0; w.chases = 0; w.beat = 0; w.digits = 0; w.courtesy = 0; w.visit = 20 * 60 * 5; w.bold = Math.min(w.bold, .15F); w.chased = 0; Transit.home(p, how); }
+    static boolean busy(ServerPlayer p) { return Scenes.in(p) || dining(p) || CALLS.stream().anyMatch(c -> c.level == p.level() && c.at.distToCenterSqr(p.position()) < 24 * 24); }
+    static void end(ServerPlayer p, String how) { Wanderer w = Wanderer.of(p); w.seen = 0; w.chases = 0; w.beat = 0; w.digits = 0; w.courtesy = 0; w.visit = 20 * 60 * 5; w.bold = Math.min(w.bold, .15F); w.chased = 0; Transit.home(p, how); }
     private static void sound(ServerPlayer p, String s, float v, float pitch) { p.playNotifySound(Noclip.SOUND.get(s).get(), SoundSource.PLAYERS, v, pitch); }
 
     // ------------------------------------------------------------------ the number
@@ -56,12 +56,12 @@ public final class Finale {
         if (t % LINE == 60 && i < LINES - 1) { /* the lamps, from the outside in */ double r = 30 - i * 2; for (int k = 0; k < 7; k++) { double a = k / 7.0 * 6.283 + i; Net.Out o = new Net.Out((float) (m.x + Math.cos(a) * r), (float) (m.z + Math.sin(a) * r), 9, 20 * 70); for (ServerPlayer q : line(c, 60)) Net.send(q, o); } at(c, "lamp_out", 1.6F, .7F + i * .04F); }
         if (t % LINE == 40 && i > 0 && c.guests.size() < 7) guest(c); c.guests.removeIf(x -> !x.isAlive()); for (Creature x : c.guests) x.ring = Math.max(2.9F, 13 - t / 70F);
         if (t == LINES * LINE) { for (ServerPlayer q : line(c, 60)) { Net.send(q, new Net.Out((float) m.x, (float) m.z, 60, 200)); sound(q, "lamp_out", 2, .6F); } } if (t == LINES * LINE + 30) for (ServerPlayer q : line(c, 6)) Net.fx(q, Net.FALL, 60, .6F);
-        if (t >= LINES * LINE + 70) { CALLS.remove(c); lamp(c, false); c.guests.forEach(Creature::discard); for (ServerPlayer q : line(c, 6)) { bed(q); UUID u = q.getUUID(); Director.later(q.serverLevel(), 20 * 100, () -> { ServerPlayer s = c.level.getServer().getPlayerList().getPlayer(u); if (s != null && Levels.of(s.level()) == null) sound(s, "phone", .35F, 1); }); } }
+        if (t >= LINES * LINE + 70) { CALLS.remove(c); lamp(c, false); c.guests.forEach(Creature::discard); for (ServerPlayer q : line(c, 6)) { Scenes.start(q, "woke"); UUID u = q.getUUID(); Director.later(q.serverLevel(), 20 * 100, () -> { ServerPlayer s = c.level.getServer().getPlayerList().getPlayer(u); if (s != null && Levels.of(s.level()) == null) sound(s, "phone", .35F, 1); }); } }
     }
     /** One small lamp over the phone. It is the last one. */
     private static void lamp(Call c, boolean on) { BlockPos q = c.at.above(); BlockState s = c.level.getBlockState(q), p = c.level.getBlockState(c.at); boolean own = s.getBlock() instanceof PropBlock b && b.prop.name.equals("cage_lamp"); if (on ? s.isAir() : own) c.level.setBlock(q, on ? prop("cage_lamp", p.getValue(PropBlock.FACING)) : Blocks.AIR.defaultBlockState(), 3); }
     /** Wakes up where one goes to sleep, not where one fell. */
-    private static void bed(ServerPlayer q) { end(q, "woke"); BlockPos b = q.getRespawnPosition(); ServerLevel l = q.server.getLevel(q.getRespawnDimension()); if (b == null || l == null) return; var at = q.findRespawnPositionAndUseSpawnBlock(true, net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING); if (!at.missingRespawnBlock()) q.teleportTo(at.newLevel(), at.pos().x, at.pos().y, at.pos().z, at.yRot(), 0); }
+    static void bed(ServerPlayer q) { end(q, "woke"); BlockPos b = q.getRespawnPosition(); ServerLevel l = q.server.getLevel(q.getRespawnDimension()); if (b == null || l == null) return; var at = q.findRespawnPositionAndUseSpawnBlock(true, net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING); if (!at.missingRespawnBlock()) q.teleportTo(at.newLevel(), at.pos().x, at.pos().y, at.pos().z, at.yRot(), 0); }
     private static void guest(Call c) {
         Kind[] k = {Kind.FACELING, Kind.WRETCH, Kind.HOWLER, Kind.FACELING, Kind.HOUND, Kind.WRETCH, Kind.HOWLER}; List<ServerPlayer> all = line(c, 6); if (all.isEmpty()) return;
         for (int i = 0; i < 50; i++) { double a = c.level.random.nextDouble() * 6.283, r = 9 + c.level.random.nextDouble() * 8; BlockPos b = Director.ground(c.level, BlockPos.containing(c.at.getX() + Math.cos(a) * r, c.at.getY(), c.at.getZ() + Math.sin(a) * r), 2); if (b == null) continue; boolean seen = all.stream().anyMatch(q -> Stalk.clear(c.level, q, q.getEyePosition(), Vec3.atBottomCenterOf(b)) && q.getViewVector(1).dot(Vec3.atBottomCenterOf(b).subtract(q.position()).normalize()) > .5); if (seen && i < 35) continue;
@@ -109,15 +109,19 @@ public final class Finale {
     /** Everything somebody found in here stays in here. */
     private static void pay(ServerPlayer p) {
         strip(p);
-        Actions.say(p, "dinner.6"); sound(p, "sign", 1, 1); UUID u = p.getUUID(); Net.send(p, new Net.Out(X + 12, (float) p.getZ(), 60, 160)); Director.later(p.serverLevel(), 34, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q != null) { sound(q, "host_bell", 1, .7F); Net.fx(q, Net.FADE, 50, 1); } }); Director.later(p.serverLevel(), 74, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q != null && q.isAlive() && dining(q)) end(q, "checkout"); });
+        Actions.say(p, "dinner.6"); sound(p, "sign", 1, 1); UUID u = p.getUUID(); Net.send(p, new Net.Out(X + 12, (float) p.getZ(), 60, 160)); Director.later(p.serverLevel(), 34, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q != null) { sound(q, "host_bell", 1, .7F); Net.fx(q, Net.FADE, 50, 1); } }); Director.later(p.serverLevel(), 74, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q != null && q.isAlive() && dining(q)) Scenes.start(q, "checkout"); });
     }
 
     // ------------------------------------------------------------------ the bad ones
     /** Back to the start, with nothing. What belongs to the other world stays with its owner. */
     private static void lost(ServerPlayer p, String how) {
-        Wanderer w = Wanderer.of(p); if (w.losing || Transit.travelling(p)) return; w.losing = true; UUID u = p.getUUID(); sound(p, how.equals("party") ? "party_laugh" : "choir", 1, how.equals("party") ? .8F : .7F); Transit.start(p, "level_0", p.getRandom().nextLong(), how.equals("face") ? Net.GLITCH : Net.FADE, 70);
-        Director.later(p.serverLevel(), 60, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q == null) return; strip(q); Wanderer v = Wanderer.of(q); v.seen = 0; v.chases = 0; v.beat = 0; v.digits = 0; v.courtesy = 0; v.free = false; v.sanity = 60; v.bold = .3F; v.stayed = 0; v.circle = 0; v.zero = 0; });
-        Director.later(p.serverLevel(), 125, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q == null) return; Wanderer.of(q).losing = false; if (Levels.of(q.level()) != null) Net.send(q, new Net.Title(how)); });
+        Wanderer w = Wanderer.of(p); if (w.losing || Transit.travelling(p)) return; w.losing = true; UUID u = p.getUUID(); sound(p, how.equals("party") ? "party_laugh" : "choir", 1, how.equals("party") ? .8F : .7F); Net.fx(p, how.equals("face") ? Net.GLITCH : Net.FADE, 80, 1); w.grace = Math.max(w.grace, 200);
+        Director.later(p.serverLevel(), 58, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q == null) return; Wanderer.of(q).losing = false; if (q.isAlive()) Scenes.start(q, how); });
+    }
+    /** After the scene. */
+    static void fallen(ServerPlayer p, String how) {
+        strip(p); Wanderer v = Wanderer.of(p); UUID u = p.getUUID(); v.seen = 0; v.chases = 0; v.beat = 0; v.digits = 0; v.courtesy = 0; v.free = false; v.sanity = 60; v.bold = .3F; v.stayed = 0; v.circle = 0; v.zero = 0; v.losing = false; Transit.arrive(p, "level_0", p.getRandom().nextLong());
+        Director.later(p.serverLevel(), 45, () -> { ServerPlayer q = p.server.getPlayerList().getPlayer(u); if (q != null && Levels.of(q.level()) != null) Net.send(q, new Net.Title(how)); });
     }
     private static void lose(ServerPlayer p) {
         Levels l = Levels.of(p.level()); Wanderer w = Wanderer.of(p); if (l == null || !p.isAlive()) { w.zero = 0; w.circle = 0; if (l == null) { w.stayed = 0; w.losing = false; } return; } if (!Settings.BAD.get() || p.isCreative() || p.isSpectator() || w.down > 0 || w.losing || busy(p) || Transit.travelling(p) || l.id.equals("level_run")) return;
@@ -137,7 +141,7 @@ public final class Finale {
         w.cake = -9999; l.removeBlock(p, false); l.playSound(null, who.blockPosition(), Noclip.SOUND.get("eat").get(), SoundSource.PLAYERS, 1, 1); Actions.say(who, "cake.1"); w.grace = 200; lost(who, "party");
     }
     /** For tests: just before it happens. */
-    static void nearly(ServerPlayer p, String how) { Wanderer w = Wanderer.of(p); switch (how) { case "roots" -> w.stayed = 535; case "face" -> { w.sanity = 0; w.zero = 40; } case "window" -> lost(p, "window"); default -> lost(p, "party"); } }
+    static void nearly(ServerPlayer p, String how) { Wanderer w = Wanderer.of(p); switch (how) { case "roots" -> { if (Levels.of(p.level()) != null && Levels.of(p.level()).id.equals("level_14")) w.stayed = 535; else lost(p, how); } case "face" -> { if (Levels.of(p.level()) == null) lost(p, how); else { w.sanity = 0; w.zero = 40; } } case "window", "party" -> lost(p, how); default -> Scenes.start(p, how); } }
     /** On the moon everybody jumps further and lands softer. */
     static void light(ServerPlayer p, boolean on) {
         for (var a : List.of(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY, net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE)) { boolean g = a == net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY; var i = p.getAttribute(a); if (i == null || i.hasModifier(Noclip.id("moon")) == on) continue; if (on) i.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Noclip.id("moon"), g ? -.62 : 14, g ? net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE : net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE)); else i.removeModifier(Noclip.id("moon")); }
@@ -153,7 +157,7 @@ public final class Finale {
     private static final Set<UUID> PAYING = new HashSet<>();
 
     static void tick(MinecraftServer s) {
-        for (Call c : List.copyOf(CALLS)) call(c); for (Dinner d : List.copyOf(DINNERS)) dinner(d); if (s.getTickCount() % 20 == 0) for (ServerPlayer p : List.copyOf(s.getPlayerList().getPlayers())) lose(p);
+        Scenes.tick(s); for (Call c : List.copyOf(CALLS)) call(c); for (Dinner d : List.copyOf(DINNERS)) dinner(d); if (s.getTickCount() % 20 == 0) for (ServerPlayer p : List.copyOf(s.getPlayerList().getPlayers())) lose(p);
         /* the game was closed in the middle of it */ if (s.getTickCount() % 40 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (dining(p) && DINNERS.stream().noneMatch(d -> Math.abs(p.getZ() - d.z) < 10) && !Transit.travelling(p) && !p.isCreative() && !p.isSpectator()) Transit.start(p, "level_5", p.getRandom().nextLong(), Net.FADE, 10);
     }
     /** For tests. */ public static String shown() { return "calls=" + CALLS.size() + (CALLS.isEmpty() ? "" : " age=" + CALLS.get(0).age + " guests=" + CALLS.get(0).guests.size()) + " dinners=" + DINNERS.size() + (DINNERS.isEmpty() ? "" : " age=" + DINNERS.get(0).age + " fed=" + DINNERS.get(0).fed); }

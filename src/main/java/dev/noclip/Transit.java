@@ -32,7 +32,7 @@ public final class Transit {
     static void clear() { TRIPS.clear(); }
 
     public static void arrive(ServerPlayer p, String to, long seed) {
-        Wanderer w = Wanderer.of(p); w.hiding = null; p.stopRiding(); Levels was = Levels.of(p.level()); int same = RedHall.same(p); boolean half = was != null && was.id.equals("level_run") && p.getX() > RedHall.CHECK + 4; if (to.equals("home")) { Story.out(p); return; } if (to.equals("stay")) { Story.stay(p); to = "level_0"; } Levels l = Levels.get(to); ServerLevel sl = l == null ? null : p.server.getLevel(l.key); if (sl == null) { Noclip.LOG.error("no level {}", to); return; }
+        Wanderer w = Wanderer.of(p); w.hiding = null; p.stopRiding(); Levels was = Levels.of(p.level()); int same = RedHall.same(p); boolean half = was != null && was.id.equals("level_run") && p.getX() > RedHall.CHECK + 4; if (to.equals("home")) { Story.out(p); return; } if (to.equals("stay")) { Scenes.start(p, "stay"); return; } if (to.equals("stayed")) { Story.stay(p); to = "level_0"; } Levels l = Levels.get(to); ServerLevel sl = l == null ? null : p.server.getLevel(l.key); if (sl == null) { Noclip.LOG.error("no level {}", to); return; }
         Random r = new Random(seed ^ to.hashCode() * 31L); int[] far = far(sl, r); int x = far[0], z = far[1]; if (to.equals("level_0")) { ServerPlayer f = sl.players().stream().filter(q -> q != p && q.isAlive()).findFirst().orElse(null); if (f != null) { double a = r.nextDouble() * 6.28; x = f.getBlockX() + (int) (Math.cos(a) * 34); z = f.getBlockZ() + (int) (Math.sin(a) * 34); } }
         BlockPos b = to.equals("level_run") ? hall(same >= 0 ? same : r.nextInt(2000), half) : spot(sl, l, x, z); go(p, sl, l, b, to.equals("level_run") ? -90 : p.getYRot());
     }

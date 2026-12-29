@@ -50,7 +50,7 @@ final class Pipeline {
         nl = nc = 0; List<Src> s = new ArrayList<>(); Vec3 c = cam.getPosition(); boolean fp = !cam.isDetached() && cam.getEntity() == me;
         for (Entity e : l.entitiesForRendering()) {
             if (e.distanceToSqr(c) > 64 * 64) continue; if (e instanceof ItemEntity i && LightItem.flashlight(i.getItem()) && LightItem.on(i.getItem())) { float a = (i.getAge() + pt) / 20F * 0 + i.bobOffs; s.add(new Src(null, i.getPosition(pt).add(0, .12, 0), new Vec3(Math.cos(a), -.02, Math.sin(a)), i.getItem(), e.distanceTo(cam.getEntity()))); }
-            if (e instanceof Player p && !p.isSpectator() && p.isAlive()) { ItemStack it = LightItem.lit(p); if (!it.isEmpty()) {
+            if (e instanceof Player p && !(p == me && Cutscene.on()) && !p.isSpectator() && p.isAlive()) { ItemStack it = LightItem.lit(p); if (!it.isEmpty()) {
                 Vec3 eye = p.getEyePosition(pt), d = p.getViewVector(pt); if (p == me) { Vector3f t = d.toVector3f(); float k = 1 - (float) Math.exp(-14 * dt); aim.lerp(t, k).normalize(); d = new Vec3(aim); if (fp) eye = c; } boolean right = it == p.getMainHandItem() == (p.getMainArm() == HumanoidArm.RIGHT); Vec3 side = new Vec3(-d.z, 0, d.x).normalize().scale(right ? .24 : -.24); Vec3 o = eye.add(side).add(0, p == me && fp ? -.20 : -.45, 0).add(d.scale(p == me && fp ? .12 : .45)); if (p == me && fp) d = eye.add(d.scale(7)).subtract(o).normalize(); if (p.isVisuallySwimming()) o = eye.add(d.scale(.3)); s.add(new Src(p, o, d, it, p == me ? -1 : e.distanceTo(cam.getEntity()))); } }
         }
         s.sort(Comparator.comparingDouble(Src::dist)); float t = (l.getGameTime() % 100000 + pt) / 20F;
