@@ -9,24 +9,39 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Breaks the pattern of a level: halls that are far too big, floors above floors, and places nobody would build. One zone per cell; a path around every zone keeps all of it connected. */
 public final class Wild {
     static final int CELL = 140, F = Kit.F, RING = 3;
-    public enum Kind { HALL, ATRIUM, RINGS, NEST, SHRINK, SUNK, RUIN, STAIRS, HIGH, LOW, BLACK, MARK, /* outside */ TOWERS, SQUARE, CIRCLE, CHASM, CAVERN, PIER, ISLAND }
+    public enum Kind { HALL, ATRIUM, RINGS, NEST, SHRINK, SUNK, RUIN, STAIRS, HIGH, LOW, BLACK, MARK, /* outside */ TOWERS, SQUARE, CIRCLE, CHASM, CAVERN, PIER, ISLAND, /* see Own: every one of these in one level only */ PITS, ARCHES, DEPOT, DECKS, BORE, PLANT, VOID, CAGES, TURBINES, SANCTUM, CUBICLES, WINDOWS, BEVERLY, BOILERS, GRAND, SERPENT, SLITS, EMPTY, COLONNADE, WELLS, CAROUSEL, STAGE, BENDS, GALLERIES, TRUSS, HOARD, CHIMNEYS, MINE, SLABS, LANES, TIERS, BACKSTAGE, FOODCOURT, STORE, GARDEN }
     public record Zone(Kind kind, int x, int z, int rx, int rz, int h, int s) {}
     private record Look(String wall, String alt, String floor, String ceil, String lamp) {}
     private static final Map<String, Look> LOOK = new HashMap<>(Map.of("level_0", new Look("wallpaper", "wallpaper_stained", "carpet", "ceiling", "lamp"), "level_fun", new Look("party_wall", "party_wall", "hotel_carpet", "ceiling", "lamp"), "level_1", new Look("concrete_wall", "bricks", "concrete_floor", "concrete_ceiling", "lamp_cool"), "level_2", new Look("concrete_wall", "rust", "concrete_dark", "concrete_wall", "lamp_dim"), "level_3", new Look("bricks", "metal_plates", "diamond_plate", "concrete_ceiling", "lamp_cool"), "level_4", new Look("office_wall", "slab_tile", "office_carpet", "ceiling_white", "lamp_cool"), "level_5", new Look("hotel_wall", "hotel_wood", "hotel_carpet", "hotel_ceiling", "lamp_dim"), "level_6", new Look("concrete_dark", "dark_metal", "concrete_dark", "concrete_dark", "lamp_cool"), "level_37", new Look("pool_tile", "pool_tile_blue", "pool_tile", "pool_tile", "lamp_cool")));
     /** Only the landmark, nothing else fits in here. */ private static final Set<String> BARE = Set.of("level_12", "level_14", "level_21", "level_24", "level_188");
     static { LOOK.putAll(Map.of("level_13", new Look("beige_wall", "office_wall", "lino", "hotel_ceiling", "lamp_warm"), "level_19", new Look("planks", "hotel_wood", "wood_floor", "planks", "lamp_dim"), "level_21", new Look("office_wall", "hotel_wood", "checker", "ceiling_white", "lamp"), "level_22", new Look("concrete_wall", "rust", "concrete_floor", "concrete_dark", "lamp_cool"), "level_25", new Look("arcade_wall", "dark_metal", "arcade_carpet", "ceiling_white", "lamp_dim"), "level_33", new Look("office_wall", "corrugated", "slab_tile", "ceiling_white", "lamp_cool"), "level_188", new Look("courtyard", "concrete_smooth", "concrete_smooth", "white_void", "lamp"))); }
-    private static final Kind[] IN = {Kind.HALL, Kind.HALL, Kind.ATRIUM, Kind.ATRIUM, Kind.RINGS, Kind.NEST, Kind.SHRINK, Kind.SUNK, Kind.SUNK, Kind.RUIN, Kind.STAIRS, Kind.HIGH, Kind.HIGH, Kind.LOW, Kind.BLACK};
-    private static final Map<String, Kind[]> OUT = Map.of("level_12", new Kind[]{Kind.MARK}, "level_14", new Kind[]{Kind.MARK}, "level_24", new Kind[]{Kind.MARK}, "level_7", new Kind[]{Kind.TOWERS, Kind.PIER, Kind.PIER, Kind.ISLAND}, "level_8", new Kind[]{Kind.CAVERN, Kind.CAVERN, Kind.CHASM}, "level_9", new Kind[]{Kind.TOWERS, Kind.CIRCLE, Kind.SQUARE, Kind.CHASM}, "level_10", new Kind[]{Kind.CIRCLE, Kind.CHASM, Kind.TOWERS}, "level_11", new Kind[]{Kind.SQUARE, Kind.CHASM, Kind.TOWERS, Kind.HALL});
+    /** What there is in the levels with a ceiling. A shape belongs to one level, so no level is another one with different wallpaper. (Lamps that are out are not a shape.) */
+    private static final Map<String, Kind[]> IN = Map.ofEntries(
+        Map.entry("level_0", new Kind[]{Kind.PITS, Kind.ARCHES, Kind.SHRINK, Kind.NEST, Kind.HIGH, Kind.BLACK}),
+        Map.entry("level_1", new Kind[]{Kind.HALL, Kind.DEPOT, Kind.DECKS}),
+        Map.entry("level_2", new Kind[]{Kind.BORE, Kind.PLANT, Kind.VOID, Kind.BLACK}),
+        Map.entry("level_3", new Kind[]{Kind.CAGES, Kind.TURBINES, Kind.SANCTUM, Kind.LOW}),
+        Map.entry("level_4", new Kind[]{Kind.ATRIUM, Kind.CUBICLES, Kind.WINDOWS}),
+        Map.entry("level_5", new Kind[]{Kind.BEVERLY, Kind.BOILERS, Kind.GRAND}),
+        Map.entry("level_6", new Kind[]{Kind.SERPENT, Kind.SLITS, Kind.EMPTY}),
+        Map.entry("level_37", new Kind[]{Kind.SUNK, Kind.COLONNADE, Kind.WELLS}),
+        Map.entry("level_fun", new Kind[]{Kind.RINGS, Kind.CAROUSEL, Kind.STAGE}),
+        Map.entry("level_13", new Kind[]{Kind.STAIRS, Kind.BENDS, Kind.GALLERIES}),
+        Map.entry("level_19", new Kind[]{Kind.TRUSS, Kind.HOARD, Kind.CHIMNEYS}),
+        Map.entry("level_22", new Kind[]{Kind.RUIN, Kind.MINE, Kind.SLABS}),
+        Map.entry("level_25", new Kind[]{Kind.LANES, Kind.TIERS, Kind.BACKSTAGE}),
+        Map.entry("level_33", new Kind[]{Kind.FOODCOURT, Kind.STORE, Kind.GARDEN}));
+    private static final Map<String, Kind[]> OUT = Map.of("level_12", new Kind[]{Kind.MARK}, "level_14", new Kind[]{Kind.MARK}, "level_24", new Kind[]{Kind.MARK}, "level_7", new Kind[]{Kind.TOWERS, Kind.PIER, Kind.PIER, Kind.ISLAND}, "level_8", new Kind[]{Kind.CAVERN, Kind.CAVERN, Kind.CHASM}, "level_9", new Kind[]{Kind.TOWERS, Kind.CIRCLE, Kind.SQUARE}, "level_10", new Kind[]{Kind.CIRCLE, Kind.TOWERS}, "level_11", new Kind[]{Kind.SQUARE, Kind.TOWERS, Kind.HALL});
 
     static boolean indoor(Levels l) { return LOOK.containsKey(l.id); }
     static Zone zone(Kit k, Levels l, int x, int z) { if (l == null) return null; long c = BlockPos.asLong(Kit.fd(x, CELL), 0, Kit.fd(z, CELL)); var o = k.zones.get(c); if (o == null) { if (k.zones.size() > 20000) k.zones.clear(); k.zones.put(c, o = Optional.ofNullable(find(k, l, x, z))); } return o.orElse(null); }
     private static Zone find(Kit k, Levels l, int x, int z) {
         boolean in = indoor(l); if (!in && !OUT.containsKey(l.id)) return null; int a = Kit.fd(x, CELL), b = Kit.fd(z, CELL); float q = k.r(960, a, b); int cx = a * CELL + CELL / 2 + k.ri(961, a, b, 25) - 12, cz = b * CELL + CELL / 2 + k.ri(962, a, b, 25) - 12, s = k.ri(963, a, b, 1 << 16); boolean mark = Kit.fm(a, 3) == k.ri(964, Kit.fd(a, 3), Kit.fd(b, 3), 3) && Kit.fm(b, 3) == k.ri(965, Kit.fd(a, 3), Kit.fd(b, 3), 3);
-        if (!mark && (q > .86F || BARE.contains(l.id))) return null; Kind[] list = in ? IN : OUT.get(l.id); Kind t = mark ? Kind.MARK : list[k.ri(966, a, b, list.length)]; float u = k.r(967, a, b), v = k.r(968, a, b); if (l.id.equals("level_6") && (t == Kind.BLACK)) t = Kind.HALL; if (l.id.equals("level_37") && t == Kind.LOW) t = Kind.SUNK;
+        if (!mark && (q > .86F || BARE.contains(l.id))) return null; Kind[] list = in ? IN.get(l.id) : OUT.get(l.id); Kind t = mark ? Kind.MARK : list[k.ri(966, a, b, list.length)]; float u = k.r(967, a, b), v = k.r(968, a, b); 
         int rx, rz, h; switch (t) {
             case HALL -> { rx = 27 + (int) (u * 19); rz = 27 + (int) (v * 19); h = 28 + (int) (k.r(969, a, b) * 32); } case ATRIUM -> { rx = rz = 13 + (int) (u * 5); h = 5 * (5 + (int) (v * 7)); } case RINGS -> { rx = rz = 28 + (int) (u * 15); h = 5 + (int) (v * 4); } case NEST -> { rx = rz = 28 + (int) (u * 3) * 5; h = 4 + rx / 3; } case SHRINK -> { boolean w = u < .5F; rx = w ? 44 : 9; rz = w ? 9 : 44; h = 14; }
             case SUNK -> { rx = 24 + (int) (u * 16); rz = 24 + (int) (v * 16); h = 26; } case RUIN -> { rx = 28 + (int) (u * 14); rz = 28 + (int) (v * 14); h = 22; } case STAIRS -> { rx = 24 + (int) (u * 14); rz = 24 + (int) (v * 14); h = 17; } case HIGH -> { rx = 36 + (int) (u * 10); rz = 36 + (int) (v * 10); h = 2 + (int) (k.r(969, a, b) * 8); } case LOW, BLACK -> { rx = 26 + (int) (u * 18); rz = 26 + (int) (v * 18); h = 0; }
-            default -> { rx = rz = 44; h = 60; } }
+            default -> { int[] own = Own.size(t, u, v, k.r(969, a, b)); rx = own == null ? 44 : own[0]; rz = own == null ? 44 : own[1]; h = own == null ? 60 : own[2]; } }
         int[] e = k.nearest(cx, cz); int gap = in ? 32 : 66; if (Math.abs(e[0] - cx) < rx + gap && Math.abs(e[1] - cz) < rz + gap) return null; return new Zone(t, cx, cz, rx, rz, h, s);
     }
     static boolean touches(Kit k, Levels l, int x, int z, int r) { for (int a = -r; a <= r; a += r) for (int b = -r; b <= r; b += r) { Zone q = zone(k, l, x + a, z + b); if (q != null && q.kind != Kind.HIGH && q.kind != Kind.BLACK && Math.abs(x - q.x) <= q.rx + RING + r && Math.abs(z - q.z) <= q.rz + RING + r) return true; } return false; }
@@ -37,6 +52,7 @@ public final class Wild {
         if (q.kind == Kind.HIGH || q.kind == Kind.LOW || q.kind == Kind.BLACK) { if (ax <= q.rx && az <= q.rz) keep(q, o, ceil, wall, edge); return; }
         if (!inside && !edge) { o.fill(F - 8, F - 1, floor).fill(F, F + 2, Kit.AIR); for (int y = F + 3; y < F + 6; y++) if (!mat(o.a[y])) o.set(y, ceil); return; }
         int top = F + q.h; if (edge) { int t = ax == q.rx ? dz : dx; boolean open = q.kind == Kind.SHRINK ? (q.rx > q.rz ? ax == q.rx && az < 3 : az == q.rz && ax < 3) : Kit.fm(t, 9) >= 3 && Kit.fm(t, 9) <= 5 && Math.min(q.rx, q.rz) - Math.abs(t) > 2; o.fill(F - 8, F - 1, floor).fill(F, top + 2, wall); if (open) o.fill(F, F + 2, Kit.AIR); else if (q.kind == Kind.HALL || q.kind == Kind.MARK) for (int y = F + 8; y < top; y += 9) o.set(y, alt); return; }
+        if (q.kind.ordinal() >= Kind.PITS.ordinal()) { Own.fill(k, q, x, z, dx, dz, Math.min(q.rx - ax, q.rz - az), o, wall, alt, floor, ceil, lamp); if (o.free(F) && mat(o.a[F - 1])) deco(k, l, q, x, z, dx, dz, F, o); return; }
         int f = F, c = top; boolean solid = false; int g = (int) (k.r(970, q.s, 1) * 1000); double d = Math.hypot(dx, dz); int in = Math.min(q.rx - ax, q.rz - az), a = Math.max(ax, az);
         switch (q.kind) {
             case HALL -> { int P = 13 + g % 5; solid = Kit.fm(dx + 1, P) < 3 && Kit.fm(dz + 1, P) < 3 && in > 7 && g % 4 != 0; }
