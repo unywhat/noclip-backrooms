@@ -10,7 +10,7 @@ for p in props+['pool_water']:
     if p in hand and p != 'glowstick': continue
     w(f'{A}/blockstates/{p}.json', {'variants': {'': {'model': 'noclip:block/empty'}}}); lang.setdefault(f'block.noclip.{p}', nice(p))
     if p != 'pool_water': w(f'{A}/models/item/{p}.json', {'parent': 'item/generated', 'textures': {'layer0': f'noclip:item/{p}'}})
-for i in ('flashlight', 'lantern_torch', 'camcorder', 'battery', 'room_key', 'torn_note', 'almond_water', 'medkit', 'canned_food', 'glowstick', 'quarter'): w(f'{A}/models/item/{i}.json', {'parent': 'item/generated', 'textures': {'layer0': f'noclip:item/{i}'}})
+for i in ('flashlight', 'lantern_torch', 'camcorder', 'battery', 'room_key', 'torn_note', 'almond_water', 'medkit', 'canned_food', 'glowstick', 'quarter', 'level_key'): w(f'{A}/models/item/{i}.json', {'parent': 'item/generated', 'textures': {'layer0': f'noclip:item/{i}'}})
 src = open(f'{R}/../java/dev/noclip/Levels.java').read(); lv = re.findall(r'l\("(level_\w+)"', src); out = set(('level_9', 'level_10', 'level_11'))
 w(f'{D}/dimension_type/backrooms.json', {'ultrawarm': False, 'natural': False, 'piglin_safe': True, 'respawn_anchor_works': False, 'bed_works': False, 'has_raids': False, 'has_skylight': False, 'has_ceiling': True, 'coordinate_scale': 1, 'ambient_light': 0, 'logical_height': 128, 'effects': 'noclip:backrooms', 'infiniburn': '#minecraft:infiniburn_overworld', 'min_y': 0, 'height': 128, 'monster_spawn_light_level': 0, 'monster_spawn_block_light_limit': 0, 'fixed_time': 18000})
 w(f'{D}/worldgen/biome/backrooms.json', {'has_precipitation': False, 'temperature': .5, 'downfall': 0, 'effects': {'fog_color': 0, 'sky_color': 0, 'water_color': 4159204, 'water_fog_color': 329011}, 'spawners': {}, 'spawn_costs': {}, 'carvers': {}, 'features': []})

@@ -223,5 +223,15 @@
  "noclip.scene.face.2": "Nobody turns away from you any more.",
  "noclip.scene.party.0": "They are singing. They know your name.",
  "noclip.scene.party.1": "Nobody has moved. You would have seen it.",
- "noclip.scene.party.2": "\"One more slice,\" they say. You were going to say that."
+ "noclip.scene.party.2": "\"One more slice,\" they say. You were going to say that.",
+ "item.noclip.level_key": "Level Key",
+ "item.noclip.level_key.of": "Level Key: %s",
+ "item.noclip.level_key.tip": "Turns three times in any lock. Then it breaks. Usually.",
+ "noclip.sealed": "Nobody can read this sign. There is a keyhole.",
+ "noclip.sealed.key": "There is a keyhole. Take a key in your hand.",
+ "noclip.key.here": "This key belongs to where you are.",
+ "noclip.key.turn": "The key turns three times.  %s",
+ "noclip.key.broke": "The key turns three times and breaks.",
+ "noclip.note.45": "I walked for two days and I never heard a car. Who builds a road for nobody?\n\nTwo doors are always open, one goes to the garage and one to the city. All the others want a key. They don't care which one.",
+ "noclip.note.46": "There is a key for every level. Any locked door will do: three turns, and behind it is the place where the key was made.\n\nThey snap when I do it. In the road tunnels they don't. There is a door to the tunnels somewhere in the garage. No sign, no handle."
 }

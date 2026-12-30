@@ -26,7 +26,7 @@ public final class Levels {
 
     static {
         l("level_0", "LEVEL 0", "The Lobby", "CLASS 1").haze(1, .93, .72, .010).lamps(.07, .05).sound("hum_lobby", .16, .7).door("door_metal", "level_1").door("door_white", "level_fun").life("listener", 5, "borrower", 3, "blank", 1).danger = .8F;
-        Levels a = l("level_1", "LEVEL 1", "The Garage", "CLASS 1").haze(.85, .93, 1, .020).lamps(.16, .08).sound("hum_garage", .5, 3.2).door("door_metal", "level_2").door("elevator", "level_4").door("door_office", "level_22").door("door_white", "level_19").life("listener", 3, "stray", 4, "grin", 3, "blank", 2, "plaster", 5); a.blackout = 200;
+        Levels a = l("level_1", "LEVEL 1", "The Garage", "CLASS 1").haze(.85, .93, 1, .020).lamps(.16, .08).sound("hum_garage", .5, 3.2).door("door_metal", "level_2").door("elevator", "level_4").door("door_office", "level_22").door("door_white", "level_19").door("door_hub0", "level_hub").life("listener", 3, "stray", 4, "grin", 3, "blank", 2, "plaster", 5); a.blackout = 200;
         a = l("level_2", "LEVEL 2", "The Pipe Tunnels", "CLASS 2").haze(1, .82, .62, .034).lamps(.22, .12).sound("hum_pipes", .4, 1.8).door("door_metal", "level_3").life("listener", 4, "knot", 4, "grin", 3, "borrower", 2, "snare", 5);
         a = l("level_3", "LEVEL 3", "The Switch House", "CLASS 4").haze(1, .86, .7, .026).lamps(.2, .16).sound("hum_electric", .35, 1.4).door("elevator", "level_4").life("stray", 5, "listener", 3, "grin", 3, "knot", 2, "moth", 5); a.breakers = 3; a.danger = 1.2F;
         a = l("level_4", "LEVEL 4", "The Empty Office", "CLASS 1").haze(.93, .97, 1, .008).lamps(.18, .06).sound("hum_office", .18, .8).door("elevator", "level_5").door("door_white", "level_fun").door("door_office", "level_25").life("blank", 4, "borrower", 5, "stray", 1, "pane", 5); a.danger = .7F;
@@ -51,6 +51,7 @@ public final class Levels {
         l("level_25", "LEVEL 25", "The Arcade", "CLASS 2").haze(1, .6, .7, .016).lamps(.22, .10).sound("hum_arcade", .2, .9).door("arcade_on", "level_0|level_5|level_9|level_10|level_11|level_19|level_24|level_37|level_188").life("blank", 3, "borrower", 4, "grin", 3, "stray", 2);
         a = l("level_33", "LEVEL 33", "The Mall", "CLASS 2").haze(.88, .95, 1, .010).lamps(.30, .08).sound("hum_mall", .6, 3.6).door("door_exit", "level_11").door("door_metal", "level_22").life("blank", 5, "borrower", 3, "stray", 3, "listener", 2); a.water = 32; a.skirt = false;
         a = l("level_188", "LEVEL 188", "The Courtyard", "CLASS 3").haze(1, 1, 1, .006).lamps(.05, .03).sound("hum_court", .5, 4).door("door_exit", "level_11").life("pane", 8, "blank", 1); a.outdoor = true; a.skyMode = 4; a.sky = c(.15, .155, .165); a.skyTop = c(.34, .35, .37); a.skyLow = c(.34, .35, .37); a.skirt = false; a.danger = .6F;
+        a = l("level_hub", "THE HUB", "Every Door", "CLASS 1").haze(1, .66, .36, .013).lamps(.12, .06).sound("hum_garage", .6, 4.5).door("door_exit", "level_11").door("door_metal", "level_1").life("blank", 1); a.water = 32; a.skirt = false; a.danger = .25F;
     }
     private static Levels l(String id, String n, String t, String r) { return new Levels(id, n, t, r); }
     public static Levels of(Level l) { return l == null ? null : BY.get(l.dimension().location()); }

@@ -405,6 +405,16 @@ def cabinet(i, on):
     return b.done(i)
 NUM = (0, 5, 9, 10, 11, 12, 13, 14, 19, 22, 24, 25, 33, 37, 188)
 for q in NUM: OWN[f'door_n{q}'] = (lambda q: lambda i: door(i, (112, 74, 44), 'hotel_wood', (58, 40, 28), panels=2, num=str(q), numsize=.11))(q)
+def door_hub(i):  # steel, with a sign that is not in any language
+    n = int(i[-1]); b = B(1024); b.rect((0, 0, .5, 1), (104, 100, 92), .55, 4, src='concrete_smooth'); b.rect((.5, 0, .75, 1), (62, 60, 56), .5, 3, src='dark_metal'); b.rect((.75, 0, 1, .5), (150, 144, 130), .3, 2); b.rect((.75, .5, 1, 1), (12, 12, 12), .3, 1); b.groove((.035, .03, .465, .97), 70, .012)
+    for y in (.52, .74): b.groove((.07, y, .43, y+.17), 45)
+    g = np.random.default_rng(77+n); X, Y, C = 256, 270, (206, 120, 44, 255); pt = [(X+math.cos(a)*r, Y+math.sin(a)*r) for a, r in zip(np.arange(7)*.8976+n, g.uniform(40, 125, 7))]; b.d.ellipse([X-140, Y-140, X+140, Y+140], outline=C, width=12)
+    for k in range(5): b.d.line([pt[k], pt[(k*(n+2)+3) % 7]], fill=C, width=15)
+    for k in range(2+n % 2): b.d.ellipse([pt[k+3][0]-20, pt[k+3][1]-20, pt[k+3][0]+20, pt[k+3][1]+20], fill=C)
+    z = -.5; b.box(-.42, 0, z, .42, 1.92, z+.09, (.02, .02, .03, .9), front=(0, 0, .5, 1), faces='XxYZ')
+    for x0, x1, y0, y1 in ((-.5, -.42, 0, 2), (.42, .5, 0, 2), (-.5, .5, 1.92, 2)): b.box(x0, y0, z, x1, y1, z+.16, (.55, .05, .7, .95), faces='xXyYZ')
+    b.box(.24, .92, z+.09, .34, 1.12, z+.115, (.78, .05, .95, .3)); b.box(.28, .98, z+.115, .30, 1.04, z+.118, (.8, .6, .95, .9)); return b.done(i)
+for q in range(4): OWN[f'door_hub{q}'] = door_hub
 D = dict(arrow_u=(.5, 1.0, arrow_u), arrow_d=(.5, 1.0, arrow_d), arrow=(1.0, .5, arrow), arrow_l=(1.0, .5, arrow_l), tally=(.9, .7, tally), smile=(.9, .9, smile), blood=(1.6, 1.6, blood), handprints=(1.3, 1.2, handprints), mold=(1.8, 1.6, mold), window_lit=(1.1, 1.3, window), window_dark=(1.1, 1.3, darkwin), banner=(3, .6, banner), poster=(.5, .7, poster),
  t_hears=(1.7, .7, scrawl(['IT HEARS', 'YOU'], BLACK, 3)), t_dontrun=(1.5, .8, scrawl(['DONT', 'RUN'], RED, 4)), t_light=(1.9, .8, scrawl(['LIGHTS OFF', 'IF IT SMILES'], BLACK, 5, 12)), t_notme=(1.8, .8, scrawl(['THAT WAS', 'NOT HIM'], BLACK, 6)), t_exit=(1.6, .5, scrawl(['NO EXIT'], WHT, 7)), t_look=(1.6, .8, scrawl(['DONT LOOK', 'AWAY'], RED, 8)), t_behind=(1.6, .8, scrawl(['BEHIND', 'YOU'], BLACK, 9)), t_home=(1.8, .8, scrawl(['I WANT TO', 'GO HOME'], BLACK, 10)), t_water=(1.8, .8, scrawl(['DONT SWIM', 'DEEP'], BLACK, 12)))
 for k, a in SHOPS.items(): D[k] = (3.2, .7, shop(*a))

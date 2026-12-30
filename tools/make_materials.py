@@ -189,6 +189,7 @@ simple('arcade_wall', 'PaintedPlaster017', '5a1a22', .1, .85, tile=3, nrm=1, ski
 simple('beige_wall', 'Plaster001', 'c4ae88', 0, .85, tile=2, nrm=.9, skirt='6b5338', sound='wood')
 simple('lino', 'Tiles138', '9a8f78', .2, .8, tile=2, nrm=.4, gloss=1, wet=.3, sound='stone')
 simple('courtyard', 'Concrete046', 'dcdcd8', .2, .95, tile=4, nrm=.8, sound='stone')
+M['lamp_orange'] = (lamp('ffb45a', 0), dict(tile=1, nrm=.5, light=[1.0, .52, .19, 7.0], sound='glass'))
 ORDER = list(M)
 def build(i):
     k = ORDER[i]; f, p = M[k]; c, n, r = f(np.random.default_rng(100+i)); c = np.clip(c, 0, 1)

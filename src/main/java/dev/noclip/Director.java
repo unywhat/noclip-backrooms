@@ -18,7 +18,7 @@ import net.minecraft.world.phys.*;
 public final class Director {
     private record Later(int at, Runnable what) {} private static final List<Later> LATER = new ArrayList<>(); private static final Map<Levels, Integer> DARK = new HashMap<>(); public static boolean quiet;
     /** Every level has its own curve: long lulls, or one thing after the other, and then a lull again. */
-    private static final Set<String> QUIET = Set.of("level_0", "level_4", "level_10", "level_37", "level_12", "level_13", "level_14", "level_21", "level_24", "level_188"), WILD = Set.of("level_3", "level_6", "level_8", "level_fun");
+    private static final Set<String> QUIET = Set.of("level_0", "level_4", "level_10", "level_37", "level_12", "level_13", "level_14", "level_21", "level_24", "level_188", "level_hub"), WILD = Set.of("level_3", "level_6", "level_8", "level_fun");
     static void clear() { LATER.clear(); Friends.clear(); RedHall.clear(); Finale.clear(); DARK.clear(); quiet = false; }
     public static void later(ServerLevel l, int ticks, Runnable r) { LATER.add(new Later(l.getServer().getTickCount() + ticks, r)); }
     static void blackout(ServerLevel l, int ticks) { Levels lv = Levels.of(l); if (lv == null) return; DARK.put(lv, l.getServer().getTickCount() + ticks); for (ServerPlayer p : l.players()) p.playNotifySound(Noclip.SOUND.get("power_down").get(), SoundSource.AMBIENT, 1, 1); later(l, ticks, () -> { for (ServerPlayer p : l.players()) p.playNotifySound(Noclip.SOUND.get("power_up").get(), SoundSource.AMBIENT, .8F, 1); }); }

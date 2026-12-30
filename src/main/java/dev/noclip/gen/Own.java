@@ -47,6 +47,9 @@ final class Own {
             case FOODCOURT -> new int[]{32 + a / 2, 32 + b / 2, 14};
             case STORE -> new int[]{34 + a / 2, 30 + b / 2, 14};
             case GARDEN -> new int[]{32 + a / 2, 32 + b / 2, 16};
+            case OVERPASS -> new int[]{38 + a / 3, 38 + b / 3, 25};
+            case UNDERPASS -> new int[]{34 + a / 2, 14, 7};
+            case UPWARDS -> new int[]{23, 23, 44};
             default -> null;
         };
     }
@@ -89,6 +92,7 @@ final class Own {
             case MINE -> mine(a); case SLABS -> slabs(a);
             case LANES -> lanes(a); case TIERS -> tiers(a); case BACKSTAGE -> backstage(a);
             case FOODCOURT -> foodcourt(a); case STORE -> store(a); case GARDEN -> garden(a);
+            case OVERPASS -> Hub.decks(k, x, z, dx, dz, in, q.rx(), q.rz(), o); case UNDERPASS -> Hub.flooded(k, x, z, dx, dz, in, q.rx(), q.rz(), o); case UPWARDS -> Hub.shaft(k, x, z, dx, dz, in, q.h(), o);
             default -> {}
         }
     }
