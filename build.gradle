@@ -1,7 +1,7 @@
 plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
-version = '1.11.0'
+version = '1.12.0'
 group = 'dev.noclip'
 base { archivesName = 'noclip-backrooms-1.21.1' }
 repositories { maven { url 'https://maven.maxhenkel.de/releases'; content { includeGroup 'de.maxhenkel.voicechat' } } }
