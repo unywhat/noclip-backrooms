@@ -18,14 +18,10 @@ public final class Transit {
     private record Trip(UUID who, String to, long seed, int at) {}
     private static final List<Trip> TRIPS = new ArrayList<>();
 
-    /** Somebody falls out of the world. Friends who stand close come along. */
-    public static void noclip(ServerPlayer p) {
-        long seed = p.getRandom().nextLong(); for (ServerPlayer q : p.serverLevel().players()) if (q == p || q.distanceTo(p) < 7 && !q.isSpectator() && !q.isCreative()) start(q, "level_0", seed, Net.FALL, 46);
-    }
     /** The screen goes dark first, then the trip happens. seed: people with the same number end up in the same place. */
     public static void start(ServerPlayer p, String to, long seed, int fx, int delay) {
         if (TRIPS.stream().anyMatch(t -> t.who.equals(p.getUUID()))) return; if (Levels.of(p.level()) == null) { Wanderer w = Wanderer.of(p); w.home = p.level().dimension().location().toString(); w.hx = p.getX(); w.hy = p.getY(); w.hz = p.getZ(); }
-        Net.fx(p, fx, delay + 22, 1); if (fx == Net.FALL) p.playNotifySound(Noclip.SOUND.get("fall").get(), SoundSource.MASTER, 1, 1); TRIPS.add(new Trip(p.getUUID(), to, seed, p.server.getTickCount() + delay));
+        if (fx != Net.NONE) Net.fx(p, fx, delay + 22, 1); if (fx == Net.FALL) p.playNotifySound(Noclip.SOUND.get("fall").get(), SoundSource.MASTER, 1, 1); TRIPS.add(new Trip(p.getUUID(), to, seed, p.server.getTickCount() + delay));
     }
     static boolean travelling(ServerPlayer p) { return TRIPS.stream().anyMatch(t -> t.who.equals(p.getUUID())); }
     static void tick(net.minecraft.server.MinecraftServer s) { for (Trip t : List.copyOf(TRIPS)) if (s.getTickCount() >= t.at) { TRIPS.remove(t); ServerPlayer p = s.getPlayerList().getPlayer(t.who); if (p != null && p.isAlive()) arrive(p, t.to, t.seed); } }
@@ -37,7 +33,7 @@ public final class Transit {
         BlockPos b = to.equals("level_run") ? hall(same >= 0 ? same : r.nextInt(2000), half) : spot(sl, l, x, z); go(p, sl, l, b, to.equals("level_run") ? -90 : p.getYRot());
     }
     private static void go(ServerPlayer p, ServerLevel sl, Levels l, BlockPos b, float yaw) {
-        Wanderer w = Wanderer.of(p); double off = (p.getId() % 3 - 1) * .3; p.teleportTo(sl, b.getX() + .5 + off, b.getY() + .02, b.getZ() + .5, yaw, 0); p.setDeltaMovement(Vec3.ZERO); p.fallDistance = 0; w.calm = 1100 + p.getRandom().nextInt(900); w.grace = 200; w.entered = b; w.near = 99; w.chased = 0; if (l.id.equals("level_run")) RedHall.enter(sl, p); boolean first = (w.seen & 1 << l.index) == 0; if (first) { if (Integer.bitCount(w.seen) > 0) w.bold = Math.min(1, w.bold + .065F); w.beat = 0; if (!w.free) w.visit = Math.min(w.visit, w.seen == 0 ? 20 * 60 * 5 : 20 * 90 + p.getRandom().nextInt(20 * 120)); } w.seen |= 1 << l.index; Net.send(p, new Net.Title(l.id));
+        Wanderer w = Wanderer.of(p); double off = (p.getId() % 3 - 1) * .3; p.teleportTo(sl, b.getX() + .5 + off, b.getY() + .02, b.getZ() + .5, yaw, 0); p.setDeltaMovement(Vec3.ZERO); p.fallDistance = 0; w.overworld = 0; w.calm = 1100 + p.getRandom().nextInt(900); w.grace = 200; w.entered = b; w.near = 99; w.chased = 0; if (l.id.equals("level_run")) RedHall.enter(sl, p); boolean first = (w.seen & 1 << l.index) == 0; if (first) { if (Integer.bitCount(w.seen) > 0) w.bold = Math.min(1, w.bold + .065F); w.beat = 0; if (!w.free) w.visit = Math.min(w.visit, w.seen == 0 ? 20 * 60 * 5 : 20 * 90 + p.getRandom().nextInt(20 * 120)); } w.seen |= 1 << l.index; Net.send(p, new Net.Title(l.id));
         if (!w.kit) { w.kit = true; ItemStack t = new ItemStack(Noclip.FLASHLIGHT.get()); give(p, t); give(p, new ItemStack(Noclip.BATTERY.get(), 2)); give(p, new ItemStack(Noclip.ALMOND_WATER.get(), 2)); ItemStack n = new ItemStack(Noclip.NOTE.get()); n.set(Noclip.CHARGE.get(), 0); give(p, n); }
     }
     public static void give(ServerPlayer p, ItemStack s) { if (!p.getInventory().add(s)) p.drop(s, false); }

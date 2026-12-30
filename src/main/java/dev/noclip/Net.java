@@ -12,7 +12,7 @@ public final class Net {
     /** Filled in by the client. */
     public static Consumer<CustomPacketPayload> client = p -> {};
     /** Things that happen on the screen. */
-    public static final int GLITCH = 0, FALL = 1, SCARE = 2, SHAKE = 3, HIT = 4, FADE = 5, CALM = 6;
+    public static final int GLITCH = 0, FALL = 1, SCARE = 2, SHAKE = 3, HIT = 4, FADE = 5, CALM = 6, NONE = -1;
 
     public record Fx(int kind, int ticks, float power, String text) implements CustomPacketPayload {
         public static final Type<Fx> TYPE = new Type<>(Noclip.id("fx")); static final StreamCodec<RegistryFriendlyByteBuf, Fx> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Fx::kind, ByteBufCodecs.VAR_INT, Fx::ticks, ByteBufCodecs.FLOAT, Fx::power, ByteBufCodecs.STRING_UTF8, Fx::text, Fx::new); @Override public Type<Fx> type() { return TYPE; }
@@ -38,9 +38,12 @@ public final class Net {
     /** An ending begins to play: its name, where its stage is, and how long it takes. The client answers with key 5 when it can see the stage, or 4 to skip it. */
     public record Scene(String how, int x, int y, int z, int ticks) implements CustomPacketPayload { public static final Type<Scene> TYPE = new Type<>(Noclip.id("scene")); static final StreamCodec<RegistryFriendlyByteBuf, Scene> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(16), Scene::how, ByteBufCodecs.VAR_INT, Scene::x, ByteBufCodecs.VAR_INT, Scene::y, ByteBufCodecs.VAR_INT, Scene::z, ByteBufCodecs.VAR_INT, Scene::ticks, Scene::new); @Override public Type<Scene> type() { return TYPE; } }
 
+    /** Somebody falls out of the world, see Slip. NOTHING: the spot is gone, SIGN: a spot that is not solid any more, GO: through it. */
+    public record Slip(int what, net.minecraft.core.BlockPos at, int face) implements CustomPacketPayload { public static final int NOTHING = 0, SIGN = 1, GO = 2; public static final Type<Slip> TYPE = new Type<>(Noclip.id("slip")); static final StreamCodec<RegistryFriendlyByteBuf, Slip> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Slip::what, net.minecraft.core.BlockPos.STREAM_CODEC, Slip::at, ByteBufCodecs.VAR_INT, Slip::face, Slip::new); @Override public Type<Slip> type() { return TYPE; } }
+
     static void register(RegisterPayloadHandlersEvent e) {
-        var r = e.registrar("6"); r.playToClient(Dial.TYPE, Dial.CODEC, (p, c) -> client.accept(p)); r.playToServer(Number.TYPE, Number.CODEC, (p, c) -> { if (c.player() instanceof ServerPlayer s) Finale.dial(s, p.typed); }); r.playToClient(Fx.TYPE, Fx.CODEC, (p, c) -> client.accept(p)); r.playToClient(State.TYPE, State.CODEC, (p, c) -> client.accept(p)); r.playToClient(Title.TYPE, Title.CODEC, (p, c) -> client.accept(p)); r.playToClient(Note.TYPE, Note.CODEC, (p, c) -> client.accept(p));
-        r.playToClient(Down.TYPE, Down.CODEC, (p, c) -> client.accept(p)); r.playToClient(Out.TYPE, Out.CODEC, (p, c) -> client.accept(p)); r.playToClient(Scene.TYPE, Scene.CODEC, (p, c) -> client.accept(p));
+        var r = e.registrar("7"); r.playToClient(Dial.TYPE, Dial.CODEC, (p, c) -> client.accept(p)); r.playToServer(Number.TYPE, Number.CODEC, (p, c) -> { if (c.player() instanceof ServerPlayer s) Finale.dial(s, p.typed); }); r.playToClient(Fx.TYPE, Fx.CODEC, (p, c) -> client.accept(p)); r.playToClient(State.TYPE, State.CODEC, (p, c) -> client.accept(p)); r.playToClient(Title.TYPE, Title.CODEC, (p, c) -> client.accept(p)); r.playToClient(Note.TYPE, Note.CODEC, (p, c) -> client.accept(p));
+        r.playToClient(Down.TYPE, Down.CODEC, (p, c) -> client.accept(p)); r.playToClient(Out.TYPE, Out.CODEC, (p, c) -> client.accept(p)); r.playToClient(Scene.TYPE, Scene.CODEC, (p, c) -> client.accept(p)); r.playToClient(Slip.TYPE, Slip.CODEC, (p, c) -> client.accept(p));
         r.playToServer(Key.TYPE, Key.CODEC, (p, c) -> { if (c.player() instanceof ServerPlayer s) Actions.key(s, p.what); });
     }
     public static void send(ServerPlayer p, CustomPacketPayload m) { if (!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) PacketDistributor.sendToPlayer(p, m); }
