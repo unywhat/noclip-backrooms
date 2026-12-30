@@ -415,7 +415,18 @@ def door_hub(i):  # steel, with a sign that is not in any language
     for x0, x1, y0, y1 in ((-.5, -.42, 0, 2), (.42, .5, 0, 2), (-.5, .5, 1.92, 2)): b.box(x0, y0, z, x1, y1, z+.16, (.55, .05, .7, .95), faces='xXyYZ')
     b.box(.24, .92, z+.09, .34, 1.12, z+.115, (.78, .05, .95, .3)); b.box(.28, .98, z+.115, .30, 1.04, z+.118, (.8, .6, .95, .9)); return b.done(i)
 for q in range(4): OWN[f'door_hub{q}'] = door_hub
-D = dict(arrow_u=(.5, 1.0, arrow_u), arrow_d=(.5, 1.0, arrow_d), arrow=(1.0, .5, arrow), arrow_l=(1.0, .5, arrow_l), tally=(.9, .7, tally), smile=(.9, .9, smile), blood=(1.6, 1.6, blood), handprints=(1.3, 1.2, handprints), mold=(1.8, 1.6, mold), window_lit=(1.1, 1.3, window), window_dark=(1.1, 1.3, darkwin), banner=(3, .6, banner), poster=(.5, .7, poster),
+def camp_sign(im, d):  # sprayed through a piece of cardboard
+    W, H = im.size; f = ImageFont.truetype(F if os.path.exists(F) else 'arialbd.ttf', int(H*.42)); c = (226, 214, 184, 255); d.text((W/2, H*.30), 'M.E.G.', font=f, fill=c, anchor='mm'); d.text((W/2, H*.74), 'OUTPOST', font=ImageFont.truetype(f.path, int(H*.26)), fill=c, anchor='mm'); d.rectangle([W*.03, H*.04, W*.97, H*.96], outline=c, width=W//50); rough_edge(im, 31, .2)
+def camp_board(im, d):  # cork, papers, and a map that somebody has drawn while walking
+    W, H = im.size; g = np.random.default_rng(12); a = np.ones((H, W, 3))*(150, 104, 62)+g.normal(0, 16, (H, W, 1)); im.paste(Image.fromarray(np.clip(a, 0, 255).astype('u1')).convert('RGBA')); d.rectangle([0, 0, W-1, H-1], outline=(84, 58, 36, 255), width=W//40)
+    x0, y0, x1, y1 = W*.07, H*.10, W*.60, H*.90; d.rectangle([x0, y0, x1, y1], fill=(222, 212, 186, 255)); q = (60, 54, 50, 255)
+    for k in range(26): x, y = x0+24+(x1-x0-60)*g.random(), y0+24+(y1-y0-60)*g.random(); v = g.random() < .5; n = 20+g.random()*54; d.line([(x, y), (min(x1-8, x+n) if v else x, y if v else min(y1-8, y+n))], fill=q, width=3)
+    p = [(x0+40, y1-44), (x0+92, y1-60), (x0+110, y0+120), (x0+180, y0+104), (x1-46, y0+48)]; d.line(p, fill=(190, 34, 28, 255), width=6, joint='curve'); d.ellipse([x1-64, y0+30, x1-28, y0+66], outline=(190, 34, 28, 255), width=6)
+    for k, (x, y, w, h) in enumerate(((.65, .12, .28, .30), (.67, .48, .13, .20), (.83, .46, .12, .24), (.66, .74, .29, .16))):
+        d.rectangle([W*x, H*y, W*(x+w), H*(y+h)], fill=((232, 224, 160), (214, 206, 188), (196, 210, 214), (222, 212, 186))[k]+(255,))
+        for j in range(int(h*H/13)-1): d.line([(W*x+6, H*y+12+j*13), (W*(x+w)-8-g.random()*18, H*y+12+j*13)], fill=(96, 90, 84, 255), width=2)
+        d.ellipse([W*(x+w/2)-4, H*y-2, W*(x+w/2)+4, H*y+6], fill=(190, 34, 28, 255))
+D = dict(camp_sign=(1.5, .8, camp_sign), camp_board=(1.8, 1.1, camp_board), arrow_u=(.5, 1.0, arrow_u), arrow_d=(.5, 1.0, arrow_d), arrow=(1.0, .5, arrow), arrow_l=(1.0, .5, arrow_l), tally=(.9, .7, tally), smile=(.9, .9, smile), blood=(1.6, 1.6, blood), handprints=(1.3, 1.2, handprints), mold=(1.8, 1.6, mold), window_lit=(1.1, 1.3, window), window_dark=(1.1, 1.3, darkwin), banner=(3, .6, banner), poster=(.5, .7, poster),
  t_hears=(1.7, .7, scrawl(['IT HEARS', 'YOU'], BLACK, 3)), t_dontrun=(1.5, .8, scrawl(['DONT', 'RUN'], RED, 4)), t_light=(1.9, .8, scrawl(['LIGHTS OFF', 'IF IT SMILES'], BLACK, 5, 12)), t_notme=(1.8, .8, scrawl(['THAT WAS', 'NOT HIM'], BLACK, 6)), t_exit=(1.6, .5, scrawl(['NO EXIT'], WHT, 7)), t_look=(1.6, .8, scrawl(['DONT LOOK', 'AWAY'], RED, 8)), t_behind=(1.6, .8, scrawl(['BEHIND', 'YOU'], BLACK, 9)), t_home=(1.8, .8, scrawl(['I WANT TO', 'GO HOME'], BLACK, 10)), t_water=(1.8, .8, scrawl(['DONT SWIM', 'DEEP'], BLACK, 12)))
 for k, a in SHOPS.items(): D[k] = (3.2, .7, shop(*a))
 for k, (w, h, f) in D.items(): OWN[k] = (lambda w, h, f: lambda i: decal(i, w, h, f))(w, h, f)

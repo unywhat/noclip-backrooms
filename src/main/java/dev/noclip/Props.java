@@ -29,7 +29,7 @@ public final class Props {
         for (Prop p : ALL) if (p.wall && (p.alpha < .1F || p.name.startsWith("window") || p.name.equals("banner"))) p.flat = p.box[3] - p.box[0];
         for (Prop p : ALL) if (p.name.startsWith("pipe_") || p.name.startsWith("cables")) { p.pipe = true; p.far = 70; }
         for (String s : "wheat weeds plant".split(" ")) { get(s).alpha = .3F; get(s).sway = true; get(s).far = 46; }
-        get("banner").alpha = .3F; get("balloon").variants = 5; get("balloon").sway = true; get("street_lamp").far = 90; get("covered_car").far = 90;
+        get("banner").alpha = .3F; get("camp_sign").wall().alpha = .02F; get("camp_board").wall().use(); for (String s : new String[]{"camp_sign", "camp_board"}) get(s).flat = get(s).box[3] - get(s).box[0]; get("generator").use(); get("balloon").variants = 5; get("balloon").sway = true; get("street_lamp").far = 90; get("covered_car").far = 90;
         get("tube_light").light(.86, .95, 1, 7, 0, .62, 0, true, 9); get("cage_lamp").light(1, .72, .4, 2.6, 0, .5, -.22, false, 5); get("chandelier").light(1, .70, .38, 4.2, 0, .3, 0, false, 2.2); get("globe_lamp").light(1, .84, .6, 3.5, 0, .05, 0, false, 3);
         get("desk_lamp").light(1, .75, .45, 1.6, 0, .7, .1, true, 0); get("street_lamp").light(1, .68, .34, 16, 0, 3.55, 0, false, 5); get("window_lit").light(1, .70, .36, 3.0, 0, .5, -.2, false, 2.4); get("exit_sign").light(.12, 1, .40, 1.5, 0, .6, -.25, false, 2.6); get("elevator").light(1, .3, .16, .5, 0, .9, -.2, false, 0);
         get("street_lamp").at[1] = 3.55F;
