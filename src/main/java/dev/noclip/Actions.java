@@ -50,7 +50,7 @@ public final class Actions {
     public static boolean unlock(ServerLevel l, BlockPos p, Levels to, ServerPlayer who, ItemStack once) {
         if (Transit.travelling(who)) return true; if (once != null) { once.shrink(1); say(who, "key.broke"); } else say(who, "key.turn", to.number); long seed = p.asLong() * 31 + to.index;
         for (int i = 0; i < 3; i++) { int n = i; Director.later(l, i * 7, () -> sound(l, p, "click", 1, .7F + n * .1F)); } Director.later(l, 24, () -> sound(l, p, "door_open", 1.2F, .7F)); if (once != null) Director.later(l, 26, () -> sound(l, p, "coin", .7F, .6F));
-        for (ServerPlayer q : l.players()) if (q == who || q.distanceToSqr(p.getCenter()) < 16 && !q.isSpectator()) Transit.start(q, to.id, seed, Net.FADE, 44); return true;
+        for (ServerPlayer q : l.players()) if (q == who || q.distanceToSqr(p.getCenter()) < 36 && !q.isSpectator()) Transit.start(q, to.id, seed, Net.FADE, 44); return true;
     }
     static void leave(ServerLevel l, BlockPos p, String kind, Levels lv, ServerPlayer who) {
         if (Transit.travelling(who)) return; String to = lv == null ? "level_0" : lv.way(kind, p.asLong()); if (to == null) { sound(l, p, "door_locked", .7F, 1); return; }
