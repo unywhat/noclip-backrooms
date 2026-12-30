@@ -32,7 +32,7 @@ public class ClientSetup {
     static final KeyMapping LIGHT = new KeyMapping("key.noclip.light", InputConstants.KEY_G, "key.categories.noclip"), THROW = new KeyMapping("key.noclip.throw", InputConstants.KEY_R, "key.categories.noclip"); private static boolean started, iris; private static Boolean irisWas;
 
     public ClientSetup(IEventBus bus, ModContainer mod) {
-        Net.client = Fx::receive; Cutscene.register(); mod.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new); iris = ModList.get().isLoaded("iris");
+        Net.client = Fx::receive; Cutscene.register(); SlipView.register(); mod.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new); iris = ModList.get().isLoaded("iris");
         bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(LIGHT); e.register(THROW); }); bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> Noclip.LIFE.values().forEach(t -> e.registerEntityRenderer(t.get(), Creatures::new))); bus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(Noclip.id("overlay"), Fx::overlay));
         bus.addListener(Creatures::layers); NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (RenderGuiEvent.Pre e) -> white(Minecraft.getInstance())); bus.addListener((RegisterDimensionSpecialEffectsEvent e) -> e.register(Noclip.id("backrooms"), new Look()));
         var g = NeoForge.EVENT_BUS; g.addListener(this::stage); g.addListener((ClientTickEvent.Post e) -> tick()); g.addListener(Fx::camera); g.addListener(this::hand);
@@ -63,7 +63,7 @@ public class ClientSetup {
     static String mesh(ItemStack s) { return s.is(Noclip.FLASHLIGHT.get()) ? "flashlight" : s.is(Noclip.LANTERN.get()) ? "lantern_torch" : s.is(Noclip.CAMCORDER.get()) ? "video_camera" : null; }
     private void hand(RenderHandEvent e) { if (Pipeline.on() && mesh(e.getItemStack()) != null) e.setCanceled(true); }
     private static void held(Minecraft mc, Camera cam, float pt) {
-        var p = mc.player; if (mc.options.getCameraType().isFirstPerson() && !p.isSpectator() && !mc.options.hideGui && !Fx.hiding && !Cutscene.on()) for (InteractionHand h : InteractionHand.values()) {
+        var p = mc.player; if (mc.options.getCameraType().isFirstPerson() && !p.isSpectator() && !mc.options.hideGui && !Fx.hiding && !Cutscene.on() && !SlipView.on()) for (InteractionHand h : InteractionHand.values()) {
             ItemStack s = p.getItemInHand(h); String m = mesh(s); if (m == null || m.equals("video_camera") && Pipeline.nv > .3F) continue; boolean right = h == InteractionHand.MAIN_HAND == (p.getMainArm() == HumanoidArm.RIGHT); float yaw = cam.getYRot(), pit = cam.getXRot(); sway = Mth.lerp(.12F, sway, Mth.clamp(Mth.wrapDegrees(yaw - lastYaw) * 2.2F, -14, 14)); swayP = Mth.lerp(.12F, swayP, Mth.clamp((pit - lastPitch) * 2.2F, -12, 12)); lastYaw = yaw; lastPitch = pit;
             float w = -(p.walkDist + (p.walkDist - p.walkDistO) * pt) * (float) java.lang.Math.PI, b = Mth.lerp(pt, p.oBob, p.bob); float x = (right ? 1 : -1) * .19F + Mth.sin(w) * b * .10F, y = -.155F - java.lang.Math.abs(Mth.cos(w) * b) * .10F, z = -.36F; double t = System.nanoTime() / 1e9; y += java.lang.Math.sin(t * 1.4) * .002; float sw = p.getAttackAnim(pt); y -= Mth.sin(sw * 3.14F) * .05F;
             Matrix4f q = new Matrix4f().rotation(cam.rotation()).translate(x, y, z).rotateY((float) java.lang.Math.toRadians((right ? 7 : -7) + sway)).rotateX((float) java.lang.Math.toRadians(4 + swayP)); grip(m, q); Vec3 c = cam.getPosition(); var d = Meshes.add(m, c.x, c.y, c.z, q); d.view = true;
